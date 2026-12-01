@@ -14,6 +14,9 @@ export default defineConfig({
     manifest: true,
     rollupOptions: {
       output: {
+        // Merge tiny chunks (single icons) into their users: fewer round
+        // trips on phone networks.
+        experimentalMinChunkSize: 8000,
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-supabase': ['@supabase/supabase-js'],
