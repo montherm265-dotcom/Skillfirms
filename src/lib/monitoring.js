@@ -59,6 +59,8 @@ function startMonitoring() {
         autocapture: { dom_event_allowlist: ["click", "change"] },
         mask_all_text: true,
         disable_session_recording: true,
+        // Real-user speed (LCP, INP, CLS) so field data exists, not only lab tests.
+        capture_performance: { web_vitals: true, network_timing: false },
         // No cookies: an anonymous id in this browser's storage only, and
         // nothing at all for people who ask sites not to track them.
         persistence: "localStorage",
