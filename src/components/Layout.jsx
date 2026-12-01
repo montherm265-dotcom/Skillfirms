@@ -151,7 +151,8 @@ export default function Layout() {
           </div>
         )}
       </header>
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      {/* min-h keeps the footer below the fold while a page loads, so it can't jump (CLS). */}
+      <main id="main" tabIndex={-1} className="min-h-[100svh] flex-1 outline-none">
         <Outlet />
       </main>
       <Suspense fallback={null}><SiteFooter /></Suspense>
