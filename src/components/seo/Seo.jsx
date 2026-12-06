@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 const SITE_NAME = "Skillfirms";
 const SITE_URL = typeof window !== "undefined" ? window.location.origin : "";
-const DEFAULT_OG_IMAGE = "/logo.png";
+const DEFAULT_OG_IMAGE = "/og.png";
 
 function upsertMeta(attr, key, content) {
   if (!content && content !== "") return;
@@ -51,8 +51,8 @@ export default function Seo({ title, description, canonical = null, image = null
   useEffect(() => {
     const url = absUrl(canonical);
     const imgUrl = image ? absUrl(image) : absUrl(DEFAULT_OG_IMAGE);
-    const fullTitle = title ? `${title} | Skillfirms` : "Skillfirms — AI Career Intelligence";
-    const desc = description || "Tell Skillfirms where you want your career to go. We'll find your skill gaps, build your path, and prove what you can do.";
+    const fullTitle = title ? `${title} | Skillfirms` : "Skillfirms: learn the job, prove it, get hired";
+    const desc = description || "Courses taught by people who do the job, with checks they write and a certificate employers can check. Every certificate shows on Talfirms.";
 
     document.title = fullTitle;
     upsertMeta("name", "description", desc);

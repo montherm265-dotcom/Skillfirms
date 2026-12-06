@@ -69,7 +69,7 @@ export default function App() {
                 <Route path="/pricing" element={<Pro />} />
                 <Route path="/experts" element={<Experts />} />
                 <Route path="/instructors/:id" element={<Instructor />} />
-                <Route path="/teach" element={<RequireAuth><Studio /></RequireAuth>} />
+                <Route path="/teach" element={<RequireAuth fallback="/experts"><Studio /></RequireAuth>} />
                 <Route path="/teach/:id" element={<RequireAuth><StudioEditor /></RequireAuth>} />
                 <Route path="/team" element={<Team />} />
                 <Route path="/team/:slug" element={<RequireAuth><TeamDashboard /></RequireAuth>} />

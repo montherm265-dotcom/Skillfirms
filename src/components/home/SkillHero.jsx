@@ -75,7 +75,7 @@ export default function SkillHero({ totals }) {
 
         <motion.p initial={instant ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7, ease }}
           className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          The job, taught by people who do it: how to read the drawings, run the checks, handle the real situations. They write the checks, you earn a certificate employers can check. Plus free basics to get started.
+          The job, taught by people who do it: how to read the drawings, run the checks, handle the real situations. They write the checks, you earn a certificate employers can check.
         </motion.p>
 
         <motion.form initial={instant ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.85, ease }}
@@ -116,8 +116,8 @@ export default function SkillHero({ totals }) {
         </div>
 
         <Float scrollY={scrollY} px={px} py={py} depth={1.2} delay={0.9} className="left-[2%] top-0 sm:left-[4%] sm:top-[10%]">
-          <p className="flex items-center gap-1.5 text-sm font-semibold text-[#00041d]"><Briefcase className="h-4 w-4 text-[#1f4189]" />14 open jobs need SQL</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">On Talfirms right now</p>
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-[#00041d]"><Briefcase className="h-4 w-4 text-[#1f4189]" />Jobs that need SQL</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">Matched from Talfirms</p>
         </Float>
         <Float scrollY={scrollY} px={px} py={py} depth={0.8} delay={1.05} className="hidden sm:block sm:left-[2%] sm:top-[58%]">
           <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1f4189]"><Sparkles className="h-4 w-4" />Ask a question</p>
