@@ -9,6 +9,7 @@ import { runDiagnosis, stashPendingGoal } from "@/lib/diagnosis";
 import { CATEGORIES, loadCatalog, loadMyLearning } from "@/lib/catalog";
 import DiagnosisResult from "@/components/DiagnosisResult";
 import CourseCard from "@/components/course/CourseCard";
+import CoursesComing from "@/components/course/CoursesComing";
 import CourseCover from "@/components/course/CourseCover";
 import useSaved from "@/components/course/useSaved";
 import useHiring from "@/components/course/useHiring";
@@ -86,6 +87,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {courses && courses.length === 0 && <div className="mx-auto max-w-8xl px-4 pt-12 sm:px-6 lg:px-8"><CoursesComing /></div>}
 
       {/* Courses, one subject at a time */}
       {rows.length > 0 && (

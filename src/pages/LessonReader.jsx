@@ -1,3 +1,4 @@
+import LessonFiles from "@/components/course/LessonFiles";
 import { trackEvent } from "@/lib/monitoring";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -302,7 +303,7 @@ export default function LessonReader() {
               {body.sections.map((s, i) => (
                 <section key={i} className="mt-12">
                   <h2 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.03em]"><span className="text-sm font-bold tabular-nums text-[#3b6ce6]">{String(i + 1).padStart(2, "0")}</span>{s.heading}</h2>
-                  <div className="text-[17px] leading-[1.75] text-foreground/85"><Prose text={s.body} /></div>
+                  <div className="text-[17px] leading-[1.75] text-foreground/85 [overflow-wrap:anywhere]"><Prose text={s.body} /></div>
                 </section>
               ))}
 
@@ -330,6 +331,8 @@ export default function LessonReader() {
                   </section>
                 )}
               </div>
+
+              {!locked && <LessonFiles files={body.resources} />}
 
               {/* Free basics: no graded check, the learner marks it done */}
               {(course?.taught_by === "ai" || mod?.has_quiz === false) && !locked && Boolean(body) && (

@@ -74,3 +74,38 @@ export function videoEmbed(url) {
   if (/\.(mp4|webm|mov)(\?|$)/i.test(u.pathname) || host.endsWith("supabase.co")) return { kind: "video", src: url };
   return null;
 }
+
+// Lesson files: PDFs, slides, sheets, templates... Private bucket; the
+// database only lets people who can open the course download them.
+export const FILE_LIMIT_MB = 50;
+export async function uploadCourseFile(userId, file) {
+  if (file.size > FILE_LIMIT_MB * 1024 * 1024) throw new Error(`Files can be up to ${FILE_LIMIT_MB} MB each.`);
+  const clean = file.name.normalize("NFKD").replace(/[^\w.\- ]+/g, "").replace(/\s+/g, "-").replace(/^[.-]+/, "").slice(-120) || "file";
+  const path = `${userId}/${crypto.randomUUID()}/${clean}`;
+  const { error } = await supabase.storage.from("course-files").upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
+  if (error) throw new Error("Upload failed. Try again.");
+  return { path, name: file.name.slice(0, 200), size: file.size, type: file.type || "" };
+}
+
+export async function courseFileUrl(path, download = true) {
+  const name = path.split("/").pop();
+  const { data, error } = await supabase.storage.from("course-files").createSignedUrl(path, 600, download ? { download: name } : undefined);
+  if (error || !data?.signedUrl) throw new Error("You can open this file once you have access to the course.");
+  return data.signedUrl;
+}
+
+export async function uploadCourseCover(userId, file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("Use a JPG, PNG or WebP image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Cover images can be up to 5 MB.");
+  const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+  const path = `${userId}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from("course-covers").upload(path, file, { contentType: file.type, upsert: false });
+  if (error) throw new Error("Upload failed. Try again.");
+  return supabase.storage.from("course-covers").getPublicUrl(path).data.publicUrl;
+}
+
+export function fileSize(n) {
+  if (!n) return "";
+  if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  return `${(n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 1 : 0)} MB`;
+}

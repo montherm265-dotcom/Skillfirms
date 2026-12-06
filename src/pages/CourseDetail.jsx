@@ -6,8 +6,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 import {
   ArrowRight, Award, Bookmark, BookmarkCheck, Bot, Briefcase, Check, CheckCircle2, ChevronDown, Circle, ExternalLink,
-  Link2, ListChecks, Lock, MapPin, PlayCircle, ShieldCheck, Sparkles,
+  Film, Link2, ListChecks, Lock, MapPin, Paperclip, PlayCircle, ShieldCheck, Sparkles,
 } from "lucide-react";
+import VideoPlayer from "@/components/course/VideoPlayer";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/lib/supabaseClient";
 import { useAuth } from "@/context/AuthContext";
 import { enroll } from "@/lib/courses";
@@ -55,6 +57,7 @@ export default function CourseDetail() {
   const [hiring, setHiring] = useState([]);
   const [error, setError] = useState(null);
   const [open, setOpen] = useState(0);
+  const [promoOpen, setPromoOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [access, setAccess] = useState(false);
   const [purchase, setPurchase] = useState(null);
@@ -108,13 +111,14 @@ export default function CourseDetail() {
   }, [hiring.length]);
 
   const learn = useMemo(() => {
+    if (course?.outcomes?.length) return course.outcomes;
     const points = [];
     for (const m of modules) {
       const kp = lessons[m.id]?.body?.key_points ?? [];
       points.push(...kp.slice(0, 2));
     }
     return points.slice(0, 8);
-  }, [modules, lessons]);
+  }, [modules, lessons, course?.outcomes]);
 
   const nextIndex = Math.max(0, modules.findIndex((m) => !progressByModule[m.id]?.completed_at));
   const passed = modules.filter((m) => progressByModule[m.id]?.completed_at).length;
@@ -234,6 +238,7 @@ export default function CourseDetail() {
               {course.enrollment_count > 0 && <> · <b className="text-foreground">{course.enrollment_count.toLocaleString()}</b> already enrolled</>}
             </p>
             {realExpert && <CourseOutcomes courseId={course.id} />}
+            {course.promo_video_url && <button type="button" onClick={() => setPromoOpen(true)} className="mr-4 mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#9db7ff] hover:underline lg:hidden"><PlayCircle className="h-4 w-4" />Preview this course</button>}
             {locked && <Link to={`/courses/${slug}/lessons/1`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#9db7ff] hover:underline"><PlayCircle className="h-4 w-4" />Try lesson 1 free</Link>}
             {locked && discounted && !held && (
               <div className="mt-3">
@@ -255,8 +260,9 @@ export default function CourseDetail() {
               </Link>
             )}
           </div>
-          <button type="button" onClick={start} className="group relative hidden self-start overflow-hidden rounded-xl border border-border shadow-[0_20px_50px_-25px_rgba(0,4,29,0.45)] lg:block" aria-label={cta}>
-            <CourseCover course={course} size="lg" className="aspect-[16/10] w-full" />
+          <button type="button" onClick={course.promo_video_url ? () => setPromoOpen(true) : start} className="group relative hidden self-start overflow-hidden rounded-xl border border-border shadow-[0_20px_50px_-25px_rgba(0,4,29,0.45)] lg:block" aria-label={course.promo_video_url ? "Preview this course" : cta}>
+            {course.cover_url ? <img src={course.cover_url} alt="" className="aspect-[16/10] w-full object-cover" /> : <CourseCover course={course} size="lg" className="aspect-[16/10] w-full" />}
+            {course.promo_video_url && <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white">Preview this course</span>}
             <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition group-hover:bg-black/15">
               <PlayCircle className="h-12 w-12 text-white opacity-90 drop-shadow-lg transition group-hover:scale-110" strokeWidth={1.25} />
             </span>
@@ -274,6 +280,15 @@ export default function CourseDetail() {
           </div>
         </div>
       </section>
+
+      {course.promo_video_url && (
+        <Dialog open={promoOpen} onOpenChange={setPromoOpen}>
+          <DialogContent className="max-w-3xl p-0 sm:rounded-2xl">
+            <DialogTitle className="px-5 pt-5 text-base">Course preview · {course.title}</DialogTitle>
+            <div className="p-3 pt-0 sm:p-5 sm:pt-0">{promoOpen && <VideoPlayer url={course.promo_video_url} title={`${course.title} preview`} />}</div>
+          </DialogContent>
+        </Dialog>
+      )}
 
       {/* Section tabs */}
       <nav aria-label="Course sections" className="sticky top-[57px] z-20 border-b border-border bg-background/95 backdrop-blur">
@@ -300,6 +315,22 @@ export default function CourseDetail() {
                   {course.skills.map((s) => <Link key={s.slug} to={`/courses?skill=${s.slug}`} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium hover:bg-secondary/70">{s.name}</Link>)}
                 </div>
               </>
+            )}
+            {(course.requirements?.length > 0 || course.audience) && (
+              <div className="mt-8 grid gap-6 sm:grid-cols-2">
+                {course.requirements?.length > 0 && (
+                  <div>
+                    <h3 className="text-base font-semibold">Requirements</h3>
+                    <ul className="mt-3 space-y-1.5">{course.requirements.map((r, i) => <li key={i} className="flex gap-2 text-sm"><Circle className="mt-1.5 h-1.5 w-1.5 flex-none fill-current text-muted-foreground" />{r}</li>)}</ul>
+                  </div>
+                )}
+                {course.audience && (
+                  <div>
+                    <h3 className="text-base font-semibold">Who this course is for</h3>
+                    <p className="mt-3 whitespace-pre-line text-sm text-foreground/80">{course.audience}</p>
+                  </div>
+                )}
+              </div>
             )}
             <h3 className="mt-8 text-base font-semibold">Details to know</h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -333,6 +364,8 @@ export default function CourseDetail() {
                       <ChevronDown className={`h-4 w-4 flex-none transition-transform ${isOpen ? "rotate-180" : ""}`} />
                       <span className="min-w-0 flex-1 font-medium">{i + 1}. {m.title}</span>
                       {p?.completed_at ? <CheckCircle2 className="h-4 w-4 flex-none text-mastery" /> : null}
+                      {body?.resources?.length > 0 && <span className="inline-flex flex-none items-center gap-0.5 text-xs text-muted-foreground" title={`${body.resources.length} file${body.resources.length === 1 ? "" : "s"} to download`}><Paperclip className="h-3.5 w-3.5" />{body.resources.length}</span>}
+                      {m.video_url && <Film className="h-3.5 w-3.5 flex-none text-muted-foreground" aria-label="Video" />}
                       <span className="flex-none text-xs text-muted-foreground">{m.duration_minutes} min</span>
                     </button>
                     <AnimatePresence initial={false}>

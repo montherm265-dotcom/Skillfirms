@@ -20,6 +20,12 @@ export default function CourseCover({ course, className = "", size = "md", phone
   const { background, shapes, lines } = coverArt(course);
   const tiny = size === "sm";
   const pid = `g-${course.slug ?? "c"}-${size}`;
+  // The tutor's own cover, when they uploaded one.
+  if (course.cover_url) return (
+    <div className={`relative overflow-hidden bg-secondary ${className}`}>
+      <img src={course.cover_url} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+    </div>
+  );
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ background }}>
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">

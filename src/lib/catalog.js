@@ -94,7 +94,7 @@ export async function loadCourseJobs(courseId) {
 export async function loadMyLearning(userId) {
   const { data, error } = await supabase
     .from("skillfirms_enrollments")
-    .select("id, course_id, progress_percent, enrolled_at, completed_at, skillfirms_courses(id, slug, title, description, level, duration_hours, rating_avg, rating_count, enrollment_count, price_cents, taught_by, skillfirms_experts(display_name, headline, profile_id), skillfirms_course_modules(id, order_index, duration_minutes), skillfirms_course_skills(coverage, skillfirms_skills(slug, name)))")
+    .select("id, course_id, progress_percent, enrolled_at, completed_at, skillfirms_courses(id, slug, title, description, level, duration_hours, cover_url, rating_avg, rating_count, enrollment_count, price_cents, taught_by, skillfirms_experts(display_name, headline, profile_id), skillfirms_course_modules(id, order_index, duration_minutes), skillfirms_course_skills(coverage, skillfirms_skills(slug, name)))")
     .eq("user_id", userId);
   if (error) throw error;
   const enrollIds = (data ?? []).map((e) => e.id);

@@ -3,10 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, CheckCircle2, Circle, Film, Plus, Send, Trash2, Upload } from "lucide-react";
+import { ArrowDown, ArrowUp, CheckCircle2, Circle, Film, ImagePlus, Paperclip, Plus, Send, Trash2, Upload, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/lib/supabaseClient";
-import { loadStudioCourse, saveStudioCourse, submitStudioCourse, uploadCourseVideo, videoEmbed } from "@/lib/studio";
+import { FILE_LIMIT_MB, fileSize, loadStudioCourse, saveStudioCourse, submitStudioCourse, uploadCourseCover, uploadCourseFile, uploadCourseVideo, videoEmbed } from "@/lib/studio";
+import FileIcon from "@/components/course/FileIcon";
 import { EXPERT_SHARE, dollars, parsePrice, setCheckMinutes } from "@/lib/plans";
 import VideoPlayer from "@/components/course/VideoPlayer";
 import ExamBuilder from "@/components/course/ExamBuilder";
@@ -16,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 
 const blankQuestion = () => ({ question: "", choices: ["", "", "", ""], answer_index: 0 });
-const blankLesson = () => ({ title: "", duration_minutes: 15, video_url: "", transcript: "", summary: "", sections: [{ heading: "", body: "" }], key_points: [""], questions: [blankQuestion(), blankQuestion(), blankQuestion()] });
+const blankLesson = () => ({ title: "", duration_minutes: 15, video_url: "", transcript: "", summary: "", sections: [{ heading: "", body: "" }], key_points: [""], resources: [], questions: [blankQuestion(), blankQuestion(), blankQuestion()] });
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring/20";
 
 // Build or edit an expert course: details, skills, price, lessons (video,
@@ -26,7 +27,7 @@ export default function StudioEditor() {
   const isNew = id === "new";
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [course, setCourse] = useState(isNew ? { title: "", description: "", level: "beginner", price_cents: 2900, skill_ids: [], lessons: [blankLesson()] } : null);
+  const [course, setCourse] = useState(isNew ? { title: "", description: "", level: "beginner", price_cents: 2900, skill_ids: [], outcomes: ["", "", "", ""], requirements: [""], audience: "", cover_url: "", promo_video_url: "", lessons: [blankLesson()] } : null);
   const [skills, setSkills] = useState([]);
   const [open, setOpen] = useState(0);
   const [busy, setBusy] = useState(null);
@@ -39,7 +40,7 @@ export default function StudioEditor() {
 
   useEffect(() => {
     supabase.from("skillfirms_skills").select("id, name").order("name").then(({ data }) => setSkills(data ?? []));
-    if (!isNew) loadStudioCourse(id).then((c) => setCourse({ ...c, lessons: c.lessons.length ? c.lessons.map((l) => ({ ...l, video_url: l.video_url ?? "", key_points: l.key_points.length ? l.key_points : [""], sections: l.sections.length ? l.sections : [{ heading: "", body: "" }] })) : [blankLesson()] })).catch((e) => { toast.error(e.message); navigate("/teach"); });
+    if (!isNew) loadStudioCourse(id).then((c) => setCourse({ ...c, outcomes: c.outcomes?.length ? c.outcomes : ["", "", "", ""], requirements: c.requirements?.length ? c.requirements : [""], audience: c.audience ?? "", cover_url: c.cover_url ?? "", promo_video_url: c.promo_video_url ?? "", lessons: c.lessons.length ? c.lessons.map((l) => ({ ...l, resources: l.resources ?? [], video_url: l.video_url ?? "", key_points: l.key_points.length ? l.key_points : [""], sections: l.sections.length ? l.sections : [{ heading: "", body: "" }] })) : [blankLesson()] })).catch((e) => { toast.error(e.message); navigate("/teach"); });
     if (!isNew) supabase.from("skillfirms_courses").select("check_minutes, first_course_discount, exam_size").eq("id", id).maybeSingle()
       .then(({ data, error }) => { if (!error) { setCheckMinutesState(data?.check_minutes ? String(data.check_minutes) : ""); setFirstDiscount(data?.first_course_discount !== false); setExamSize(data?.exam_size ?? null); } });
   }, [id, isNew, navigate]);
@@ -53,6 +54,8 @@ export default function StudioEditor() {
     const ls = course.lessons;
     return [
       ["A title", course.title.trim().length >= 5],
+      ["A cover image", Boolean(course.cover_url)],
+      ["At least 4 things learners will be able to do", course.outcomes.filter((o) => o.trim()).length >= 4],
       ["At least 2 lessons", ls.length >= 2],
       ["Skills this course teaches", course.skill_ids.length > 0],
       ["A video or 300+ characters in every lesson", ls.every((l) => l.video_url.trim() || l.sections.map((s) => s.body).join(" ").length >= 300)],
@@ -66,6 +69,8 @@ export default function StudioEditor() {
     return {
       ...course,
       price_cents: parsePrice(priceText ?? String((course.price_cents ?? 0) / 100)) ?? 2900,
+      outcomes: course.outcomes.filter((o) => o.trim()),
+      requirements: course.requirements.filter((o) => o.trim()),
       lessons: course.lessons.map((l) => ({
         ...l,
         key_points: l.key_points.filter((k) => k.trim()),
@@ -97,6 +102,40 @@ export default function StudioEditor() {
     try { setLesson(i, { video_url: await uploadCourseVideo(user.id, file) }); toast.success("Video uploaded"); }
     catch (e) { toast.error(e.message); } finally { setBusy(null); }
   }
+
+  async function addFiles(i, list) {
+    const files = [...(list ?? [])];
+    if (!files.length) return;
+    const room = 20 - (course.lessons[i].resources?.length ?? 0);
+    if (files.length > room) toast.error(`Up to 20 files per lesson; adding the first ${Math.max(room, 0)}.`);
+    setBusy(`files${i}`);
+    for (const file of files.slice(0, Math.max(room, 0))) {
+      try {
+        const r = await uploadCourseFile(user.id, file);
+        setCourse((c) => ({ ...c, lessons: c.lessons.map((l, j) => (j === i ? { ...l, resources: [...(l.resources ?? []), r] } : l)) }));
+      } catch (e) { toast.error(`${file.name}: ${e.message}`); }
+    }
+    setBusy(null);
+  }
+
+  async function addCover(file) {
+    if (!file) return;
+    setBusy("cover");
+    try { set({ cover_url: await uploadCourseCover(user.id, file) }); toast.success("Cover added. Save to keep it."); }
+    catch (e) { toast.error(e.message); } finally { setBusy(null); }
+  }
+
+  const listEditor = (key, placeholder, max) => (
+    <div className="space-y-1.5">
+      {course[key].map((v, k) => (
+        <div key={k} className="flex items-center gap-2">
+          <input value={v} maxLength={200} onChange={(e) => set({ [key]: course[key].map((x, m) => (m === k ? e.target.value : x)) })} placeholder={placeholder(k)} className={`${input} flex-1`} />
+          {course[key].length > 1 && <button type="button" aria-label="Remove" onClick={() => set({ [key]: course[key].filter((_, m) => m !== k) })} className="text-muted-foreground hover:text-destructive"><X className="h-4 w-4" /></button>}
+        </div>
+      ))}
+      {course[key].length < max && <button type="button" onClick={() => set({ [key]: [...course[key], ""] })} className="text-sm font-medium text-mastery hover:underline">+ Add one</button>}
+    </div>
+  );
 
   if (!course) return <div className="section-pad"><div className="mx-auto max-w-4xl space-y-3"><Skeleton className="h-10 w-1/2" /><Skeleton className="h-64 w-full" /></div></div>;
   const allReady = readiness.every(([, ok]) => ok);
@@ -177,6 +216,45 @@ export default function StudioEditor() {
             </div>
           </section>
 
+          <section className="space-y-5 rounded-2xl border border-border bg-card p-5">
+            <div>
+              <h2 className="text-xl font-extrabold tracking-[-0.02em]">Course page</h2>
+              <p className="text-sm text-muted-foreground">What learners see before they buy. A good cover and clear outcomes sell the course.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-[16rem_minmax(0,1fr)]">
+              <div>
+                <p className="text-sm font-medium">Cover image</p>
+                <label className="group relative mt-1 flex aspect-[16/9] cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-dashed border-border bg-secondary/40 hover:border-[#1f4189]/50">
+                  {course.cover_url ? <img src={course.cover_url} alt="Course cover" className="h-full w-full object-cover" /> : (
+                    <span className="flex flex-col items-center gap-1 px-3 text-center text-xs text-muted-foreground"><ImagePlus className="h-6 w-6" />{busy === "cover" ? "Uploading…" : "Upload a cover"}<span>1280×720, JPG/PNG/WebP, up to 5 MB</span></span>
+                  )}
+                  {course.cover_url && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1 text-center text-xs font-medium text-white opacity-0 transition group-hover:opacity-100">{busy === "cover" ? "Uploading…" : "Change cover"}</span>}
+                  <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => addCover(e.target.files?.[0])} />
+                </label>
+                {course.cover_url && <button type="button" onClick={() => set({ cover_url: "" })} className="mt-1 text-xs text-muted-foreground hover:text-destructive">Remove cover</button>}
+              </div>
+              <div className="min-w-0 space-y-3">
+                <label className="block text-sm font-medium">Intro video <span className="font-normal text-muted-foreground">(optional, free for anyone to watch)</span>
+                  <input value={course.promo_video_url} onChange={(e) => set({ promo_video_url: e.target.value })} placeholder="YouTube, Vimeo or Loom link: 1-2 minutes on what they'll learn" className={`mt-1 ${input}`} />
+                  {course.promo_video_url.trim() && !videoEmbed(course.promo_video_url.trim()) && <span className="mt-1 block text-xs font-normal text-destructive">That link can't be played. Use YouTube, Vimeo or Loom.</span>}
+                </label>
+                <label className="block text-sm font-medium">Who it's for
+                  <Textarea value={course.audience} onChange={(e) => set({ audience: e.target.value })} maxLength={1000} placeholder="e.g. Junior validation engineers who will write their first IQ/OQ protocols." className="mt-1 min-h-16" />
+                </label>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="text-sm font-medium">What learners will be able to do <span className="font-normal text-muted-foreground">(4-10)</span></p>
+                <div className="mt-1">{listEditor("outcomes", (k) => ["Write a URS a vendor can quote against", "Run a risk assessment for a new system", "Spot the gaps in an IQ protocol", "Explain your choices to an auditor"][k] ?? `Outcome ${k + 1}`, 10)}</div>
+              </div>
+              <div>
+                <p className="text-sm font-medium">Requirements <span className="font-normal text-muted-foreground">(optional)</span></p>
+                <div className="mt-1">{listEditor("requirements", (k) => (k === 0 ? "e.g. Basic Excel" : `Requirement ${k + 1}`), 8)}</div>
+              </div>
+            </div>
+          </section>
+
           <section className="space-y-3">
             <h2 className="text-2xl font-extrabold tracking-[-0.03em]">Lessons</h2>
             {course.lessons.map((l, i) => {
@@ -185,7 +263,7 @@ export default function StudioEditor() {
               return (
                 <div key={i} className="overflow-hidden rounded-2xl border border-border bg-card">
                   <div className="flex items-center gap-2 bg-secondary/40 px-4 py-3">
-                    <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} className="min-w-0 flex-1 truncate text-left font-semibold">{i + 1}. {l.title || "Untitled lesson"}{l.video_url && <Film className="ml-2 inline h-4 w-4 text-mastery" />}</button>
+                    <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} className="min-w-0 flex-1 truncate text-left font-semibold">{i + 1}. {l.title || "Untitled lesson"}{l.video_url && <Film className="ml-2 inline h-4 w-4 text-mastery" />}{l.resources?.length > 0 && <span className="ml-2 inline-flex items-center gap-0.5 text-xs font-normal text-muted-foreground"><Paperclip className="h-3.5 w-3.5" />{l.resources.length}</span>}</button>
                     <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => setCourse((c) => { const ls = [...c.lessons]; [ls[i - 1], ls[i]] = [ls[i], ls[i - 1]]; return { ...c, lessons: ls }; })} className="p-1 text-muted-foreground disabled:opacity-30"><ArrowUp className="h-4 w-4" /></button>
                     <button type="button" aria-label="Move down" disabled={i === course.lessons.length - 1} onClick={() => setCourse((c) => { const ls = [...c.lessons]; [ls[i + 1], ls[i]] = [ls[i], ls[i + 1]]; return { ...c, lessons: ls }; })} className="p-1 text-muted-foreground disabled:opacity-30"><ArrowDown className="h-4 w-4" /></button>
                     <button type="button" aria-label="Remove lesson" disabled={course.lessons.length === 1} onClick={() => { if (window.confirm("Remove this lesson?")) setCourse((c) => ({ ...c, lessons: c.lessons.filter((_, j) => j !== i) })); }} className="p-1 text-muted-foreground hover:text-destructive disabled:opacity-30"><Trash2 className="h-4 w-4" /></button>
@@ -223,6 +301,28 @@ export default function StudioEditor() {
                             </div>
                           ))}
                           <button type="button" onClick={() => setLesson(i, { sections: [...l.sections, { heading: "", body: "" }] })} className="text-sm font-medium text-mastery hover:underline">+ Add a section</button>
+                          <div className="rounded-xl border border-dashed border-border p-3">
+                            <p className="flex items-center gap-1.5 text-sm font-medium"><Paperclip className="h-4 w-4 text-mastery" />Files <span className="font-normal text-muted-foreground">(slides, PDFs, spreadsheets, templates, code, anything: up to {FILE_LIMIT_MB} MB each)</span></p>
+                            {(l.resources ?? []).length > 0 && (
+                              <ul className="mt-2 space-y-1.5">
+                                {l.resources.map((r, k) => (
+                                  <li key={r.path} className="flex items-center gap-2.5 rounded-lg bg-secondary/50 p-2">
+                                    <FileIcon name={r.name} className="h-8 w-8" />
+                                    <span className="min-w-0 flex-1 truncate text-sm">{r.name}<span className="ml-2 text-xs text-muted-foreground">{fileSize(r.size)}</span></span>
+                                    <button type="button" aria-label={`Remove ${r.name}`} onClick={() => setLesson(i, { resources: l.resources.filter((_, m) => m !== k) })} className="p-1 text-muted-foreground hover:text-destructive"><X className="h-4 w-4" /></button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            <label
+                              onDragOver={(e) => e.preventDefault()}
+                              onDrop={(e) => { e.preventDefault(); addFiles(i, e.dataTransfer.files); }}
+                              className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg bg-secondary/40 px-3 py-4 text-center text-sm text-muted-foreground hover:bg-secondary">
+                              <Upload className="h-5 w-5" />{busy === `files${i}` ? "Uploading…" : "Drop files here or tap to choose"}
+                              <span className="text-xs">Learners download them from the lesson. Only people with access to the course can open them.</span>
+                              <input type="file" multiple className="hidden" onChange={(e) => { addFiles(i, e.target.files); e.target.value = ""; }} />
+                            </label>
+                          </div>
                           <div>
                             <p className="text-sm font-medium">Key points</p>
                             {l.key_points.map((kp, k) => <input key={k} value={kp} onChange={(e) => setLesson(i, { key_points: l.key_points.map((x, m) => (m === k ? e.target.value : x)) })} placeholder={`Key point ${k + 1}`} className={`mt-1 ${input}`} />)}

@@ -55,7 +55,7 @@ export function categoryOf(course) {
 export const LEVELS = ["beginner", "intermediate", "advanced"];
 
 // The columns the catalog needs (also fetched early by boot.js).
-export const CATALOG_SELECT = "id, slug, title, description, level, duration_hours, rating_avg, rating_count, enrollment_count, created_at, price_cents, taught_by, skillfirms_experts(display_name, headline, profile_id), skillfirms_course_modules(id, duration_minutes), skillfirms_course_skills(coverage, skillfirms_skills(slug, name))";
+export const CATALOG_SELECT = "id, slug, title, description, level, duration_hours, cover_url, rating_avg, rating_count, enrollment_count, created_at, price_cents, taught_by, skillfirms_experts(display_name, headline, profile_id), skillfirms_course_modules(id, duration_minutes), skillfirms_course_skills(coverage, skillfirms_skills(slug, name))";
 
 export function shapeCourse(c) {
   const modules = c.skillfirms_course_modules ?? [];
