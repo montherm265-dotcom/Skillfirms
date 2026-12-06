@@ -14,13 +14,13 @@ export async function askTutor({ moduleId, question, history, mode = "ask", job 
     const body = await error.context?.json?.().catch(() => null);
     const message = String(body?.error ?? "");
     if (status === 429 || message.startsWith("ai_limit")) {
-      const err = new Error(message.replace(/^ai_limit_\w+:\s*/, "") || "You've used today's tutor questions.");
+      const err = new Error(message.replace(/^ai_limit_\w+:\s*/, "") || "You've used today's AI questions.");
       err.code = "limit";
       throw err;
     }
-    if (status === 501) throw Object.assign(new Error("The tutor isn't switched on yet."), { code: "off" });
+    if (status === 501) throw Object.assign(new Error("AI answers aren't switched on yet."), { code: "off" });
     if (status === 409) throw new Error("This lesson is still being written. Try again in a minute.");
-    throw new Error("The tutor couldn't answer just now. Try again.");
+    throw new Error("AI couldn't answer just now. Try again.");
   }
   return data.result;
 }

@@ -304,7 +304,7 @@ export default function CourseDetail() {
             <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Detail icon={Award} title={realExpert ? "Shareable certificate" : "No certificate"} sub={realExpert ? "Anyone can verify it online" : "Free basics are for learning"} />
               <Detail icon={ListChecks} title={realExpert ? "Graded checks" : "No graded check"} sub={realExpert ? "Written by the instructor" : "Checks come only from instructors"} />
-              <Detail icon={Sparkles} title="AI tutor in every lesson" sub={<Link to="/pro" className="hover:underline">Free daily questions</Link>} />
+              <Detail icon={Sparkles} title="Ask questions in every lesson" sub={<Link to="/pro" className="hover:underline">Free daily questions</Link>} />
               <Detail icon={ShieldCheck} title="Proof on Talfirms" sub={realExpert ? "Verified, taught by an expert" : "Not proof: learning only"} />
             </div>
           </section>

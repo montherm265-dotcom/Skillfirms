@@ -41,7 +41,7 @@ export default function JoinTeam() {
         <p className="mt-1 text-sm text-muted-foreground">{info.courses ? `${info.courses} course${info.courses === 1 ? "" : "s"} assigned so far.` : "Your manager will assign courses."} It's free for you.</p>
         <ul className="mt-5 space-y-2 text-left text-sm">
           <li className="flex gap-2"><Users className="mt-0.5 h-4 w-4 flex-none text-mastery" /><span>{info.company} will see your progress and certificates <b>in the courses they assign you</b>.</span></li>
-          <li className="flex gap-2"><EyeOff className="mt-0.5 h-4 w-4 flex-none text-mastery" /><span>They never see your notes, tutor chats, or any other courses.</span></li>
+          <li className="flex gap-2"><EyeOff className="mt-0.5 h-4 w-4 flex-none text-mastery" /><span>They never see your notes, questions, or any other courses.</span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-mastery" /><span>You can leave any time from Team training.</span></li>
         </ul>
         {info.member ? (

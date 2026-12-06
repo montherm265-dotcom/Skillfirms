@@ -35,8 +35,8 @@ function Answer({ a, onVote }) {
   );
 }
 
-// Questions under a lesson. The AI tutor can answer first (one of your
-// daily tutor questions); people answer too, and helpful answers rise.
+// Questions under a lesson. AI can answer first (one of your daily AI
+// questions); people answer too, and helpful answers rise.
 export default function LessonQA({ moduleId, user }) {
   const [thread, setThread] = useState(null);
   const [q, setQ] = useState("");
@@ -65,7 +65,7 @@ export default function LessonQA({ moduleId, user }) {
         const res = await askTutor({ moduleId, question: asked, history: [] });
         if (res?.answer) await supabase.rpc("skillfirms_answer_question", { p_question_id: qid, p_body: res.answer, p_ai: true });
       } catch (err) {
-        toast.message(err.code === "limit" ? "No AI answer this time: you've used today's tutor questions. People can still answer." : "The AI tutor couldn't answer; people can still answer.");
+        toast.message(err.code === "limit" ? "No AI answer this time: you've used today's AI questions. People can still answer." : "AI couldn't answer this one; people can still answer.");
       }
       load();
     }
@@ -93,7 +93,7 @@ export default function LessonQA({ moduleId, user }) {
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
               <input type="checkbox" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} className="h-4 w-4 accent-[#1f4189]" />
-              <Sparkles className="h-3.5 w-3.5 text-[#3b6ce6]" />AI tutor answers first (uses a daily tutor question)
+              <Sparkles className="h-3.5 w-3.5 text-[#3b6ce6]" />AI answers first (uses one of your daily AI questions)
             </label>
             <Button type="submit" size="sm" className="rounded-full" disabled={busy || q.trim().length < 5}>{busy ? "Posting…" : "Ask"}</Button>
           </div>

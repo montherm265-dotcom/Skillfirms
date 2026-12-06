@@ -33,7 +33,7 @@ export default function AuthLayout({ title, subtitle, footer, children }) {
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><motion.div className="h-full rounded-full bg-[#6b8cff]" initial={{ width: 0 }} animate={{ width: "33%" }} transition={{ delay: 1, duration: 1, ease }} /></div>
           </Glass>
           <Glass delay={0.6} float={1.5} className="absolute right-0 top-6 w-56">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#9db7ff]"><Sparkles className="h-4 w-4" />AI tutor</p>
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#9db7ff]"><Sparkles className="h-4 w-4" />Ask a question</p>
             <p className="mt-1 text-sm">“A LEFT JOIN keeps every store, even with no sales.”</p>
           </Glass>
           <Glass delay={0.8} float={3} className="absolute bottom-0 left-10 w-72">

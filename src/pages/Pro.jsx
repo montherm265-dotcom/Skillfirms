@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 const ease = [0.22, 1, 0.36, 1];
 
 // Skillfirms pricing: AI-taught basics are free; expert courses are paid at
-// the price the expert sets; extra AI tutor questions come in packs you keep
+// the price the expert sets; extra AI questions come in packs you keep
 // for any course; companies pay for team training. Numbers come from the
 // tables the server enforces (migration 0032).
 export default function Pro() {
@@ -51,9 +51,9 @@ export default function Pro() {
 
   return (
     <div>
-      <Seo title="Pricing" description="Expert courses at the price the expert sets, free AI-taught basics, and AI tutor question packs you keep for any course." canonical="/pro" />
+      <Seo title="Pricing" description="Expert courses at the price the expert sets, free AI-taught basics, and AI question packs you keep for any course." canonical="/pro" />
       <PageHero center eyebrow="Pricing" icon={Sparkles} title="Pay for experts." accent="No plans, no subscriptions."
-        sub="Expert courses cost what the expert sets, paid once. AI-taught basics are free. The AI tutor gives you free questions every day; want more, buy a pack once and keep the questions for any course.">
+        sub="Expert courses cost what the expert sets, paid once. AI-taught basics are free. Ask AI a few free questions every day; want more, buy a pack once and keep the questions for any course.">
         {user && allowance && (
           <div className="mx-auto grid max-w-md grid-cols-2 gap-3 text-left">
             <div className="rounded-2xl border border-white/15 bg-white/5 p-4"><p className="text-xs text-white/60">Free today</p><p className="text-2xl font-extrabold">{allowance.left} of {allowance.perDay}</p></div>
@@ -63,7 +63,7 @@ export default function Pro() {
       </PageHero>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="text-3xl font-extrabold tracking-[-0.03em]">AI tutor question packs</h2>
+        <h2 className="text-3xl font-extrabold tracking-[-0.03em]">AI question packs</h2>
         <p className="mt-1 text-sm text-muted-foreground">Used only after your free questions for the day run out. Saved questions never expire and work in every course.</p>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {(packs ?? [{ pack: "a" }, { pack: "b" }, { pack: "c" }]).map((p, i) => {
@@ -101,7 +101,7 @@ export default function Pro() {
 
         <section className="mt-14 grid gap-5 md:grid-cols-3">
           {[
-            { icon: Sparkles, t: "Free tutor questions", d: `${freeLimits?.free ?? 10} a day on Free (within the free monthly AI allowance), 600 a month with Talfirms Pro and 1,500 a month with Talfirms Ultra.`, to: null },
+            { icon: Sparkles, t: "Free AI questions", d: `${freeLimits?.free ?? 10} a day on Free (within the free monthly AI allowance), 600 a month with Talfirms Pro and 1,500 a month with Talfirms Ultra.`, to: null },
             { icon: GraduationCap, t: "Expert courses", d: `Real experts set their own price, paid once. Lesson 1 is always a free preview. Experts keep ${EXPERT_SHARE.marketplace}% of the net revenue from every sale, so your money goes to the person teaching you. AI-taught basics are free.`, to: "/courses?by=expert", cta: "Browse expert courses" },
             { icon: Building2, t: "For companies", d: `Train your team: assign courses, track every graded check, export the record. Free for 3 people, then $${(seat / 100).toFixed(0)} a person a month.`, to: "/team", cta: "Team training" },
           ].map((c, i) => (

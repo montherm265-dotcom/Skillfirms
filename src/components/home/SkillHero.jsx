@@ -120,7 +120,7 @@ export default function SkillHero({ totals }) {
           <p className="mt-0.5 text-[11px] text-muted-foreground">On Talfirms right now</p>
         </Float>
         <Float scrollY={scrollY} px={px} py={py} depth={0.8} delay={1.05} className="hidden sm:block sm:left-[2%] sm:top-[58%]">
-          <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1f4189]"><Sparkles className="h-4 w-4" />AI tutor</p>
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1f4189]"><Sparkles className="h-4 w-4" />Ask a question</p>
           <p className="mt-0.5 max-w-[13rem] text-sm text-[#00041d]">“OQ proves it works as specified. PQ proves it keeps working in real use.”</p>
         </Float>
         <Float scrollY={scrollY} px={px} py={py} depth={1.4} delay={1.2} className="hidden sm:block sm:right-[4%] sm:top-[4%]">

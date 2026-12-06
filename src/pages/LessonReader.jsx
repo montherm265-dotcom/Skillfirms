@@ -15,7 +15,6 @@ import Seo from "@/components/seo/Seo";
 import LessonNotes from "@/components/course/LessonNotes";
 import LessonQA from "@/components/course/LessonQA";
 import Transcript from "@/components/course/Transcript";
-import TutorPanel from "@/components/course/TutorPanel";
 import JobGoalBanner from "@/components/course/JobGoalBanner";
 import ProtectedCheck, { shuffledChoices } from "@/components/course/ProtectedCheck";
 import { startCheck } from "@/lib/plans";
@@ -444,7 +443,6 @@ export default function LessonReader() {
           )}
         </article>
       </div>
-      <TutorPanel user={user} moduleId={mod.id} lessonTitle={mod.title} ready={Boolean(body)} />
     </div>
   );
 }

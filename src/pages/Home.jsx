@@ -197,7 +197,7 @@ function GoalBox({ user }) {
 // The whole idea in one line of five steps (replaces the long scrolling story).
 const STEPS = [
   ["Pick", "the skill a job needs"],
-  ["Learn", "with an AI tutor beside you"],
+  ["Learn", "from people who do the job"],
   ["Pass", "the checks your tutor wrote"],
   ["Certify", "with a page anyone can check"],
   ["Get hired", "it shows on Talfirms as proof"],

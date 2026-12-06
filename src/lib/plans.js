@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabaseClient";
 
 // Skillfirms money (0032/0033). AI-taught basics are free; expert courses are
-// paid at the expert's price. The AI tutor has free
+// paid at the expert's price. AI questions have free
 // questions each day, then question packs you buy once and keep (saved for
 // any course). Experts set their own prices and keep 60% of marketplace
 // sales, 95% through their own link (shares are of net revenue: after taxes, the processing fee (3% + $0.30) or app-store commission, and refunds), and share 50% of team-training money.

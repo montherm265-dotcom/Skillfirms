@@ -90,7 +90,7 @@ export default function Team() {
             { icon: Link2, t: "One invite link", d: "Share it with your people. They join with their own account." },
             { icon: ClipboardCheck, t: "Assign with due dates", d: "To everyone or one person. They're enrolled straight away." },
             { icon: FileSpreadsheet, t: "Export the record", d: "Who passed what and when, with certificate codes anyone can verify." },
-            { icon: LockKeyhole, t: "Private by design", d: "You see progress in the courses you assign, never notes, tutor chats or anything else." },
+            { icon: LockKeyhole, t: "Private by design", d: "You see progress in the courses you assign, never notes, questions or anything else." },
           ].map((s) => (
             <div key={s.t} className="rounded-2xl border border-border bg-card p-5">
               <s.icon className="h-5 w-5 text-mastery" />
