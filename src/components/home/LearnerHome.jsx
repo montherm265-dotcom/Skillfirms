@@ -24,7 +24,7 @@ function Row({ title, sub, to, children }) {
         </div>
         {to && <Link to={to} className="group inline-flex flex-none items-center gap-1 text-sm font-semibold text-[#1f4189]">See all<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></Link>}
       </div>
-      <div className="no-scrollbar -mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">{children}</div>
+      <div className="no-scrollbar -mx-4 mt-4 flex snap-x scroll-px-4 sm:scroll-px-0 gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">{children}</div>
     </section>
   );
 }
@@ -63,7 +63,7 @@ export default function LearnerHome() {
     return { recommended: recommended.slice(0, 10), popular: popular.slice(0, 10), fresh: fresh.slice(0, 10) };
   }, [courses, mine, targets]);
 
-  const card = (c) => <div key={c.id} className="w-[21rem] flex-none snap-start"><CourseCard course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} /></div>;
+  const card = (c) => <div key={c.id} className="w-[16rem] flex-none snap-start sm:w-[17.5rem]"><CourseCard course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} /></div>;
   const lead = inProgress[0];
 
   return (
@@ -121,12 +121,20 @@ export default function LearnerHome() {
           </div>
         </section>
       ) : (
-        <section className="mt-6 rounded-xl border border-border bg-card p-6">
-          <h2 className="text-lg font-semibold">Start your first course</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Pick a subject below, or search for the skill a job asks for. Expert courses end each lesson in a check the expert wrote.</p>
+        <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="relative overflow-hidden rounded-2xl bg-[#050b24] p-6 text-white sm:p-8">
+            <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full blur-3xl" style={{ background: "radial-gradient(circle, rgba(59,108,230,0.55), transparent 65%)" }} />
+            <p className="relative text-xs font-semibold uppercase tracking-[0.14em] text-[#9db7ff]">Your first course</p>
+            <h2 className="relative mt-2 max-w-lg text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-3xl">Learn one skill a job asks for. Pass the checks. Show it on Talfirms.</h2>
+            <p className="relative mt-2 max-w-lg text-sm text-white/70">Every lesson ends in a check you have to pass, so a finished course means something.</p>
+            <div className="relative mt-5 flex flex-wrap gap-2">
+              <Link to="/courses" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-sm font-semibold text-[#00041d] hover:bg-[#e8f0ff]">Browse courses<ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/roles" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/10"><MapIcon className="h-4 w-4" />Career paths</Link>
+            </div>
+          </div>
+          <WeeklyGoal userId={user?.id} />
         </section>
       )}
-      {mine != null && !lead && <div className="mt-4"><WeeklyGoal userId={user?.id} /></div>}
 
       {/* Target jobs: one quiet line, it's an extra. */}
       {targets?.length > 0 && (
@@ -138,7 +146,7 @@ export default function LearnerHome() {
       )}
 
       {courses == null ? (
-        <div className="mt-10 flex gap-4 overflow-hidden">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[110px] w-[21rem] flex-none rounded-xl" />)}</div>
+        <div className="mt-10 flex gap-4 overflow-hidden">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[250px] w-[17.5rem] flex-none rounded-xl" />)}</div>
       ) : (
         <>
           {rows.recommended.length > 0 && <Row title="Recommended for you" sub="Based on your courses and the jobs you saved" to="/courses">{rows.recommended.map(card)}</Row>}

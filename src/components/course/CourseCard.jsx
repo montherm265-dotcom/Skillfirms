@@ -23,46 +23,66 @@ export function ProviderLine({ course, className = "" }) {
   );
 }
 
-// Real ratings only; a course nobody has rated yet says "New".
-function Rating({ course }) {
-  if (!course.rating_count) return <span className="rounded bg-[#1f4189]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[#1f4189]">New</span>;
+function Stars({ value }) {
   return (
-    <span className="inline-flex items-center gap-1 text-xs">
-      <Star className="h-3.5 w-3.5 text-warning" fill="currentColor" strokeWidth={0} aria-hidden="true" />
-      <span className="font-semibold">{Number(course.rating_avg).toFixed(1)}</span>
-      <span className="text-muted-foreground">· {course.rating_count.toLocaleString()} review{course.rating_count === 1 ? "" : "s"}</span>
+    <span className="inline-flex" aria-hidden="true">
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span key={n} className="relative h-3.5 w-3.5">
+          <Star className="absolute inset-0 h-3.5 w-3.5 text-[#e59819]/30" fill="currentColor" strokeWidth={0} />
+          <span className="absolute inset-0 overflow-hidden" style={{ width: `${Math.max(0, Math.min(1, value - n + 1)) * 100}%` }}>
+            <Star className="h-3.5 w-3.5 text-[#e59819]" fill="currentColor" strokeWidth={0} />
+          </span>
+        </span>
+      ))}
     </span>
   );
 }
 
-// A compact tile: a small cover square beside the title, then the facts
-// that decide a click (level, hours, price, rating). No big image block.
-export default function CourseCard({ course, saved, onToggleSave, progress, hiring }) {
-  const skills = course.skills ?? [];
-  const isExpert = teacherOf(course).kind === "expert";
+// Real ratings only; a course nobody has rated yet says "New".
+function RatingRow({ course }) {
+  if (!course.rating_count) return <span className="w-fit rounded bg-[#1f4189]/10 px-1.5 py-0.5 text-[11px] font-semibold text-[#1f4189]">New course</span>;
+  const v = Number(course.rating_avg);
+  return (
+    <span className="flex items-center gap-1 text-xs">
+      <span className="font-bold text-[#8a5a00]">{v.toFixed(1)}</span>
+      <Stars value={v} />
+      <span className="text-muted-foreground">({course.rating_count.toLocaleString()})</span>
+    </span>
+  );
+}
+
+// The course card: a big cover on top, then title, teacher, rating, length
+// and price. `listOnPhone` turns it into a row on small screens (browse page).
+export default function CourseCard({ course, saved, onToggleSave, progress, hiring, listOnPhone = false }) {
+  const t = teacherOf(course);
+  const isExpert = t.kind === "expert";
+  const row = listOnPhone;
   return (
     <div className="group relative h-full min-w-0">
-      <Link to={`/courses/${course.slug}`} className="flex h-full min-w-0 gap-3.5 rounded-xl border border-border bg-card p-3 transition-colors duration-200 hover:border-[#1f4189]/40 hover:bg-[#1f4189]/[0.02]">
-        <CourseCover course={course} size="sm" className="h-[84px] w-[84px] flex-none rounded-lg" />
-        <div className="flex min-w-0 flex-1 flex-col pr-7">
-          <ProviderLine course={course} className="!text-[11px]" />
-          <h3 className="mt-1 line-clamp-2 text-[14px] font-semibold leading-snug group-hover:text-[#1f4189]">{course.title}</h3>
+      <Link to={`/courses/${course.slug}`} className={`flex h-full min-w-0 ${row ? "max-sm:gap-3 sm:flex-col" : "flex-col"} rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#1f4189]/40`}>
+        <div className={`relative overflow-hidden rounded-xl border border-black/5 ${row ? "max-sm:h-[72px] max-sm:w-[112px] max-sm:flex-none sm:aspect-[16/9]" : "aspect-[16/9]"}`}>
+          <CourseCover course={course} size="card" phoneThumb={row} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" />
+        </div>
+        <div className={`flex min-w-0 flex-1 flex-col ${row ? "max-sm:pr-8 sm:pt-3" : "pt-3"}`}>
+          <h3 className="line-clamp-2 text-[15px] font-bold leading-snug tracking-[-0.01em] text-[#00041d] group-hover:text-[#1f4189] dark:text-foreground">{course.title}</h3>
+          <p className="mt-1 truncate text-xs text-muted-foreground">{isExpert ? t.name : "Skillfirms · AI-taught basics"}</p>
           {progress != null ? (
-            <div className="mt-auto pt-2">
-              <p className="flex items-center justify-between text-[11px]">
+            <div className="mt-auto pt-3">
+              <div className="h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-[#1f4189]" style={{ width: `${Math.max(3, Math.min(100, progress))}%` }} /></div>
+              <p className="mt-1.5 flex items-center justify-between text-xs">
                 <span className="text-muted-foreground">{progress >= 100 ? "Completed" : `${Math.round(progress)}% complete`}</span>
                 {progress >= 100 && <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />}
               </p>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-secondary"><div className="h-full rounded-full bg-[#1f4189]" style={{ width: `${Math.max(3, Math.min(100, progress))}%` }} /></div>
             </div>
           ) : (
             <>
-              {skills.length > 0 && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{skills.slice(0, 3).map((s) => s.name).join(" · ")}</p>}
-              <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-0.5 pt-1.5 text-[11px] text-muted-foreground">
-                <Rating course={course} />
-                <span>{[LEVEL[course.level] ?? "All levels", formatHours(course), isExpert ? priceLabel(course.price_cents) : "Free"].join(" · ")}</span>
+              <div className="mt-1"><RatingRow course={course} /></div>
+              <p className={`mt-1 text-xs text-muted-foreground ${row ? "max-sm:hidden" : ""}`}>{[formatHours(course) + " total", `${course.lessons} lesson${course.lessons === 1 ? "" : "s"}`, LEVEL[course.level] ?? "All levels"].join(" · ")}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-2">
+                <span className="mr-1 text-base font-bold text-[#00041d] dark:text-foreground">{isExpert ? priceLabel(course.price_cents) : "Free"}</span>
+                {isExpert && <span className="rounded bg-[#e8f0ff] px-1.5 py-0.5 text-[11px] font-semibold text-[#1f4189]">Expert-taught</span>}
+                {hiring?.length > 0 && <span className={`truncate rounded bg-[#fff3d6] px-1.5 py-0.5 text-[11px] font-semibold text-[#8a5a00] ${row ? "max-sm:hidden" : ""}`} title={`Hiring: ${hiring.join(", ")}`}>Hiring now</span>}
               </div>
-              {hiring?.length > 0 && <p className="mt-1 truncate text-[11px] font-semibold text-[#8a5a00]">Hiring: {hiring.slice(0, 2).join(", ")}</p>}
             </>
           )}
         </div>
@@ -70,7 +90,7 @@ export default function CourseCard({ course, saved, onToggleSave, progress, hiri
       {onToggleSave && (
         <button type="button" onClick={(e) => { e.preventDefault(); onToggleSave(course); }}
           aria-label={saved ? "Remove from saved" : "Save for later"} aria-pressed={saved}
-          className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition hover:bg-secondary hover:text-[#00041d]">
+          className={`absolute flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#00041d] shadow-sm ring-1 ring-black/5 transition hover:scale-105 ${row ? "right-2 top-2 max-sm:right-0 max-sm:top-0 max-sm:bg-transparent max-sm:shadow-none max-sm:ring-0" : "right-2 top-2"}`}>
           {saved ? <BookmarkCheck className="h-4 w-4 text-[#1f4189]" /> : <Bookmark className="h-4 w-4" />}
         </button>
       )}

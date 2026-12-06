@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  ArrowRight, BarChart3, BrainCircuit, Briefcase, Cog, Compass, FlaskConical, KanbanSquare,
+  ArrowRight, Briefcase,
   ListChecks, ShieldCheck, Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -20,7 +20,6 @@ import LearnerHome from "@/components/home/LearnerHome";
 
 // Below the first screen: loads on its own.
 
-const ICONS = { FlaskConical, Cog, KanbanSquare, BarChart3, BrainCircuit, Compass };
 const EXAMPLE = "I'm a mechanical engineer with 1 year of experience and I want to work in pharmaceutical CQV within 12 months.";
 
 export default function Home() {
@@ -29,6 +28,7 @@ export default function Home() {
   const [mine, setMine] = useState([]);
   const { saved, toggle } = useSaved();
   const hiring = useHiring();
+  const [activeTab, setTab] = useState(null);
 
   useEffect(() => { loadCatalog().then(setCourses).catch(() => setCourses([])); }, []);
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function Home() {
             <h2 className="text-2xl font-extrabold tracking-[-0.03em]">Continue learning</h2>
             <Link to="/my-learning" className="group inline-flex items-center gap-1.5 text-sm font-semibold">My learning<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></Link>
           </div>
-          <div className="no-scrollbar -mx-4 mt-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+          <div className="no-scrollbar -mx-4 mt-4 flex snap-x scroll-px-4 sm:scroll-px-0 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
             {mine.slice(0, 6).map((e) => (
               <Link key={e.id} to={`/courses/${e.course.slug}/lessons/${e.next}`} className="hover-lift flex w-80 flex-none snap-start overflow-hidden rounded-2xl border border-border bg-card">
                 <CourseCover course={e.course} className="w-28 flex-none" />
@@ -87,35 +87,41 @@ export default function Home() {
         </section>
       )}
 
-      {/* Categories */}
-      <section className="mx-auto max-w-8xl px-4 pt-12 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-extrabold tracking-[-0.03em]">Explore by career</h2>
-        <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          {CATEGORIES.map((c) => {
-            const Icon = ICONS[c.icon];
-            const n = (courses ?? []).filter((x) => x.category?.id === c.id).length;
+      {/* Courses, one subject at a time */}
+      {rows.length > 0 && (
+        <section className="mx-auto max-w-8xl px-4 pt-12 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">Skills for the job you want</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Pick a field. Every course ends each lesson in a check you have to pass.</p>
+          <div role="tablist" aria-label="Subjects" className="no-scrollbar -mx-4 mt-5 flex gap-6 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:px-0">
+            {rows.map(({ cat, list }) => {
+              const on = (activeTab ?? rows[0].cat.id) === cat.id;
+              return (
+                <button key={cat.id} type="button" role="tab" aria-selected={on} onClick={() => setTab(cat.id)}
+                  className={`-mb-px flex-none whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition-colors ${on ? "border-[#00041d] text-[#00041d]" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+                  {cat.label} <span className="font-normal text-muted-foreground">{list.length}</span>
+                </button>
+              );
+            })}
+          </div>
+          {(() => {
+            const cur = rows.find((r) => r.cat.id === (activeTab ?? rows[0].cat.id)) ?? rows[0];
             return (
-              <Link key={c.id} to={`/courses?category=${c.id}`} className="group inline-flex flex-none items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-1.5 pr-3.5 text-sm font-medium transition-colors hover:border-[#1f4189]/50">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full text-white" style={{ background: `linear-gradient(135deg, hsl(${c.hue} 70% 28%), hsl(${c.hue} 75% 48%))` }}><Icon className="h-3.5 w-3.5" strokeWidth={2} /></span>
-                {c.label}{courses ? <span className="text-xs text-muted-foreground">{n}</span> : null}
-              </Link>
+              <div className="mt-6 rounded-2xl border border-border bg-card p-4 sm:p-6">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-lg font-bold tracking-[-0.02em]">{cur.cat.label}</p>
+                    {cur.cat.blurb && <p className="mt-0.5 max-w-2xl text-sm text-muted-foreground">{cur.cat.blurb}</p>}
+                  </div>
+                  <Link to={`/courses?category=${cur.cat.id}`} className="inline-flex h-9 flex-none items-center gap-1.5 rounded-full border border-[#00041d] px-4 text-sm font-semibold hover:bg-[#00041d] hover:text-white">Explore {cur.cat.label}<ArrowRight className="h-3.5 w-3.5" /></Link>
+                </div>
+                <div className="no-scrollbar -mx-4 mt-5 flex snap-x scroll-px-4 sm:scroll-px-0 gap-5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+                  {cur.list.map((c) => <div key={c.id} className="w-[16rem] flex-none snap-start sm:w-[17.5rem]"><CourseCard course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} /></div>)}
+                </div>
+              </div>
             );
-          })}
-        </div>
-      </section>
-
-      {/* Course rows */}
-      {rows.map(({ cat, list }) => (
-        <section key={cat.id} className="mx-auto max-w-8xl px-4 pt-10 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="text-xl font-bold tracking-[-0.02em]">{cat.label}</h2>
-            <Link to={`/courses?category=${cat.id}`} className="group inline-flex flex-none items-center gap-1.5 text-sm font-semibold">See all<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></Link>
-          </div>
-          <div className="no-scrollbar -mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-            {list.map((c) => <div key={c.id} className="w-[21rem] flex-none snap-start"><CourseCard course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} /></div>)}
-          </div>
+          })()}
         </section>
-      ))}
+      )}
 
       {/* Why different */}
       <section className="mx-auto mt-20 max-w-8xl px-4 sm:px-6 lg:px-8">
@@ -198,7 +204,7 @@ function GoalBox({ user }) {
 const STEPS = [
   ["Pick", "the skill a job needs"],
   ["Learn", "from people who do the job"],
-  ["Pass", "the checks your tutor wrote"],
+  ["Pass", "the graded check after each lesson"],
   ["Certify", "with a page anyone can check"],
   ["Get hired", "it shows on Talfirms as proof"],
 ];

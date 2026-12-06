@@ -37,10 +37,10 @@ export default function WeeklyGoal({ userId }) {
       <div className="rounded-2xl border border-border bg-gradient-to-br from-[#eef1ff] via-card to-card p-5">
         <p className="flex items-center gap-2 text-base font-semibold"><Target className="h-5 w-5 text-[#1f4189]" />{goal ? "Change your weekly goal" : "Set a weekly goal"}</p>
         <p className="mt-1 text-sm text-muted-foreground">A small, steady goal is easier to keep. How many days a week will you learn?</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mt-4 grid max-w-sm grid-cols-7 gap-1.5">
           {[1, 2, 3, 4, 5, 6, 7].map((n) => (
             <button key={n} type="button" onClick={() => setGoal(n)}
-              className={`flex h-11 w-11 flex-col items-center justify-center rounded-xl border text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-[#1f4189] ${goal === n ? "border-[#1f4189] bg-[#1f4189] text-white" : "border-border bg-card"}`}>
+              className={`flex aspect-square w-full max-w-11 flex-col items-center justify-center rounded-xl border text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-[#1f4189] ${goal === n ? "border-[#1f4189] bg-[#1f4189] text-white" : "border-border bg-card"}`}>
               {n}<span className="text-[9px] font-normal opacity-70">{n === 1 ? "day" : "days"}</span>
             </button>
           ))}

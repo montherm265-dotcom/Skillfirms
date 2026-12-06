@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, ArrowUpDown } from "lucide-react";
 import { dropShellAfterPaint, shellShown } from "@/lib/shell";
 import { CATEGORIES, LEVELS, loadCatalog, searchCourses, teacherOf, totalMinutes } from "@/lib/catalog";
 import CourseCard from "@/components/course/CourseCard";
@@ -155,7 +155,7 @@ export default function Courses() {
 
         <section>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-xl font-semibold tracking-tight">
+            <h1 className="text-lg font-semibold tracking-tight sm:text-xl">
               {courses ? <>{shown.length} result{shown.length === 1 ? "" : "s"}</> : "Courses"}
               {q && <span className="font-normal text-muted-foreground"> for “{q}”</span>}
               {singleCat && !q && <span className="font-normal text-muted-foreground"> in {singleCat.label}</span>}
@@ -165,8 +165,9 @@ export default function Courses() {
             </button>
             <label className="relative ml-auto">
               <span className="sr-only">Sort</span>
-              <select value={sort} onChange={(e) => set("sort", e.target.value === "best" ? "" : e.target.value)} className="h-9 appearance-none rounded-full border border-border bg-background pl-3.5 pr-8 text-sm font-medium outline-none hover:border-foreground/30">
-                {SORTS.map((o) => <option key={o.id} value={o.id}>Sort: {o.label}</option>)}
+              <ArrowUpDown className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <select value={sort} onChange={(e) => set("sort", e.target.value === "best" ? "" : e.target.value)} className="h-9 appearance-none rounded-full border border-border bg-background pl-8 pr-8 text-sm font-medium outline-none hover:border-foreground/30">
+                {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
               </select>
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">▾</span>
             </label>
@@ -186,8 +187,8 @@ export default function Courses() {
           {error ? (
             <p className="mt-10 text-center text-sm text-destructive">{error}</p>
           ) : !courses ? (
-            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
-              {Array.from({ length: 8 }, (_, i) => <div key={i} className="flex gap-3.5 rounded-xl border border-border p-3"><Skeleton className="h-[84px] w-[84px] flex-none rounded-lg" /><div className="flex-1 space-y-2 py-1"><Skeleton className="h-3 w-1/3" /><Skeleton className="h-4 w-4/5" /><Skeleton className="h-3 w-2/3" /></div></div>)}
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-5 sm:grid-cols-2 sm:gap-y-8 xl:grid-cols-3">
+              {Array.from({ length: 9 }, (_, i) => <div key={i} className="flex gap-3 sm:flex-col"><Skeleton className="h-[72px] w-[112px] flex-none rounded-xl sm:aspect-[16/9] sm:h-auto sm:w-full" /><div className="flex-1 space-y-2 py-1"><Skeleton className="h-4 w-4/5" /><Skeleton className="h-3 w-1/2" /><Skeleton className="h-3 w-1/3" /></div></div>)}
             </div>
           ) : shown.length === 0 ? (
             <div className="mt-12 text-center">
@@ -196,8 +197,8 @@ export default function Courses() {
               <button type="button" onClick={() => setParams({}, { replace: true })} className="mt-4 text-sm font-semibold text-[#1f4189] hover:underline">Show all courses</button>
             </div>
           ) : (
-            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
-              {shown.map((c) => <CourseCard key={c.id} course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} />)}
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-5 sm:grid-cols-2 sm:gap-y-8 xl:grid-cols-3">
+              {shown.map((c) => <CourseCard key={c.id} course={c} saved={saved.has(c.id)} onToggleSave={toggle} hiring={hiring[c.id]} listOnPhone />)}
             </div>
           )}
         </section>

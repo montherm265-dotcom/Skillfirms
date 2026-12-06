@@ -193,7 +193,8 @@ export default function CourseDetail() {
       />
 
       {/* Top: what it is, who teaches it, one big button. */}
-      <section className="border-b border-border bg-gradient-to-b from-[#eef1ff] to-background">
+      <section className="dark relative isolate overflow-hidden border-b border-border bg-[#050b24] text-foreground">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, rgba(59,108,230,0.35), transparent 65%)" }} />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8 lg:py-12">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -201,12 +202,12 @@ export default function CourseDetail() {
               <Link to={`/courses?category=${course.category?.id}`} className="hover:text-foreground hover:underline">{course.category?.label}</Link>
             </p>
             <ProviderLine course={course} className="mt-5" />
-            <h1 className="mt-2 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-[2.4rem]">{course.title}</h1>
+            <h1 className="mt-2 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem]">{course.title}</h1>
             {course.description && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-foreground/75">{course.description}</p>}
             {realExpert ? (
               <p className="mt-4 flex items-center gap-2 text-sm">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1f4189] text-xs font-semibold text-white">{realExpert.display_name.slice(0, 1)}</span>
-                <span>Instructor: <Link to={`/instructors/${realExpert.id}`} className="font-semibold text-[#1f4189] hover:underline">{realExpert.display_name}</Link>{realExpert.headline ? <span className="text-muted-foreground"> · {realExpert.headline}</span> : null}</span>
+                <span>Instructor: <Link to={`/instructors/${realExpert.id}`} className="font-semibold text-[#9db7ff] hover:underline">{realExpert.display_name}</Link>{realExpert.headline ? <span className="text-muted-foreground"> · {realExpert.headline}</span> : null}</span>
                 <TutorBadge expertId={realExpert.id} />
               </p>
             ) : (
@@ -214,8 +215,8 @@ export default function CourseDetail() {
                 <Bot className="h-4 w-4" />{reviewedAll ? "Free basics, reviewed by an expert. For learning: no graded check, no certificate." : "Free basics: lessons drafted with AI (each lesson says so). For learning: no graded check, no certificate."}
               </p>
             )}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button className="h-12 rounded-lg px-7 text-base" onClick={start} disabled={busy}>
+            <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
+              <Button className="h-12 rounded-lg bg-white px-7 text-base text-[#00041d] hover:bg-[#e8f0ff]" onClick={start} disabled={busy}>
                 {busy ? "Starting…" : cta}
                 {!enrollment && !locked && <span className="ml-1 hidden text-xs font-normal opacity-80 sm:inline">· starts today</span>}
               </Button>
@@ -224,7 +225,7 @@ export default function CourseDetail() {
                   {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}{isSaved ? "Saved" : "Save"}
                 </Button>
               )}
-              <Button variant="ghost" className="h-12 rounded-lg" onClick={share}><Link2 className="h-4 w-4" />Share</Button>
+              <Button variant="ghost" className="h-12 rounded-lg" onClick={share} aria-label="Share"><Link2 className="h-4 w-4" /><span className="hidden sm:inline">Share</span></Button>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
               {paid ? (discounted && locked
@@ -233,7 +234,7 @@ export default function CourseDetail() {
               {course.enrollment_count > 0 && <> · <b className="text-foreground">{course.enrollment_count.toLocaleString()}</b> already enrolled</>}
             </p>
             {realExpert && <CourseOutcomes courseId={course.id} />}
-            {locked && <Link to={`/courses/${slug}/lessons/1`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#1f4189] hover:underline"><PlayCircle className="h-4 w-4" />Try lesson 1 free</Link>}
+            {locked && <Link to={`/courses/${slug}/lessons/1`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#9db7ff] hover:underline"><PlayCircle className="h-4 w-4" />Try lesson 1 free</Link>}
             {locked && discounted && !held && (
               <div className="mt-3">
                 <p className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1f4189] to-[#3b6ce6] px-3 py-1.5 text-xs font-semibold text-white shadow-sm">
@@ -347,7 +348,7 @@ export default function CourseDetail() {
                             )}
                             <div className="mt-3 flex flex-wrap items-center gap-3">
                               <Link to={`/courses/${slug}/lessons/${i + 1}`} className="inline-flex items-center gap-1 font-medium text-mastery hover:underline">{p?.completed_at ? "Open again" : "Open lesson"}<ArrowRight className="h-3.5 w-3.5" /></Link>
-                              <span className="text-xs text-muted-foreground">{p?.completed_at ? `Passed${p.quiz_score != null ? ` · ${Math.round(p.quiz_score * 100)}%` : ""}` : locked && i > 0 ? "Unlocks when you buy the course" : "Ends in a graded check"}</span>
+                              <span className="text-xs text-muted-foreground">{p?.completed_at ? `${realExpert ? "Passed" : "Done"}${p.quiz_score != null ? ` · ${Math.round(p.quiz_score * 100)}%` : ""}` : locked && i > 0 ? "Unlocks when you buy the course" : realExpert ? "Ends in a graded check" : "Mark it done when you finish"}</span>
                               {locked && i > 0 && <Lock className="h-3.5 w-3.5 text-muted-foreground" />}
                             </div>
                           </div>
@@ -385,8 +386,8 @@ export default function CourseDetail() {
           {related.length > 0 && (
             <section className="mt-12">
               <h2 className="text-xl font-semibold tracking-tight">More in {course.category?.label}</h2>
-              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
-                {related.map((c) => <CourseCard key={c.id} course={c} saved={saved.has(c.id)} onToggleSave={toggle} />)}
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((c) => <CourseCard key={c.id} course={c} saved={saved.has(c.id)} onToggleSave={toggle} listOnPhone />)}
               </div>
             </section>
           )}

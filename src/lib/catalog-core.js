@@ -117,5 +117,11 @@ export function coverArt(course) {
     cx: Math.round(rnd() * 320), cy: Math.round(rnd() * 180), r: 18 + Math.round(rnd() * 70), o: 0.08 + rnd() * 0.14, i,
   }));
   const lines = Array.from({ length: 5 }, () => Math.round(rnd() * 180));
-  return { background: `linear-gradient(135deg, hsl(${hue + shift} 75% 12%), hsl(${hue - shift} 62% 30%) 58%, hsl(${hue + 6} 78% 58%))`, shapes, lines };
+  // A second, warmer accent per course so neighbours in a grid don't match.
+  const accent = (hue + 140 + Math.round(rnd() * 80)) % 360;
+  const ax = 55 + Math.round(rnd() * 40);
+  return {
+    background: `radial-gradient(120% 90% at ${ax}% 0%, hsl(${accent} 85% 62% / 0.55), transparent 55%), linear-gradient(135deg, hsl(${hue + shift} 75% 12%), hsl(${hue - shift} 62% 30%) 58%, hsl(${hue + 6} 78% 52%))`,
+    shapes, lines,
+  };
 }
