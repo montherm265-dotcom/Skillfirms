@@ -5,6 +5,7 @@ import { dropShellAfterPaint, shellShown } from "@/lib/shell";
 import { CATEGORIES, LEVELS, loadCatalog, searchCourses, teacherOf, totalMinutes } from "@/lib/catalog";
 import CourseCard from "@/components/course/CourseCard";
 import CoursesComing from "@/components/course/CoursesComing";
+import SkillsInDemand from "@/components/course/SkillsInDemand";
 import useSaved from "@/components/course/useSaved";
 import useHiring from "@/components/course/useHiring";
 import Seo from "@/components/seo/Seo";
@@ -190,7 +191,10 @@ export default function Courses() {
               {Array.from({ length: 9 }, (_, i) => <div key={i} className="flex gap-3 sm:flex-col"><Skeleton className="h-[72px] w-[112px] flex-none rounded-xl sm:aspect-[16/9] sm:h-auto sm:w-full" /><div className="flex-1 space-y-2 py-1"><Skeleton className="h-4 w-4/5" /><Skeleton className="h-3 w-1/2" /><Skeleton className="h-3 w-1/3" /></div></div>)}
             </div>
           ) : courses.length === 0 ? (
-            <CoursesComing className="mt-6" />
+            <>
+              <CoursesComing className="mt-6" />
+              <SkillsInDemand className="mt-14" />
+            </>
           ) : shown.length === 0 ? (
             <div className="mt-12 text-center">
               <p className="text-lg font-semibold">No courses match that yet</p>

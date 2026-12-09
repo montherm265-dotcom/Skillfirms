@@ -12,6 +12,7 @@ import useHiring from "@/components/course/useHiring";
 import { Skeleton } from "@/components/ui/skeleton";
 import WeeklyGoal from "@/components/home/WeeklyGoal";
 import CoursesComing from "@/components/course/CoursesComing";
+import SkillsInDemand from "@/components/course/SkillsInDemand";
 
 const ICONS = { FlaskConical, Cog, KanbanSquare, BarChart3, BrainCircuit, Compass };
 
@@ -146,7 +147,10 @@ export default function LearnerHome() {
       )}
 
       {courses?.length === 0 ? (
-        <CoursesComing className="mt-10" />
+        <>
+          <CoursesComing className="mt-10" />
+          <SkillsInDemand className="mt-12" limit={3} />
+        </>
       ) : courses == null ? (
         <div className="mt-10 flex gap-4 overflow-hidden">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[250px] w-[17.5rem] flex-none rounded-xl" />)}</div>
       ) : (
