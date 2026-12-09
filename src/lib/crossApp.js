@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabaseClient";
 // fragment, which the other site's /sso page trades for its own sign-in.
 // Signed out, it's just a normal link.
 
-async function handoffToken() {
+async function createToken() {
   const { data } = await supabase.auth.getSession();
   if (!data.session) return null;
   try {
@@ -15,6 +15,45 @@ async function handoffToken() {
   } catch {
     return null;
   }
+}
+
+// A code made ahead of time (when the app switcher opens), so the click
+// itself doesn't wait for the server. Used once, and only while well
+// inside its 2-minute life.
+let warm = null;
+const WARM_MS = 90 * 1000;
+
+async function handoffToken() {
+  if (warm && Date.now() - warm.at < WARM_MS) {
+    const pending = warm.token;
+    warm = null;
+    const token = await pending;
+    if (token) return token;
+  }
+  warm = null;
+  return createToken();
+}
+
+const hinted = new Set();
+function hint(rel, href) {
+  const key = `${rel} ${href}`;
+  if (hinted.has(key) || typeof document === "undefined") return;
+  hinted.add(key);
+  const link = document.createElement("link");
+  link.rel = rel;
+  link.href = href;
+  if (rel === "preconnect") link.crossOrigin = "";
+  document.head.appendChild(link);
+}
+
+// Get ready to jump to the sister site at `base`: open the connection,
+// fetch its page, and make the sign-in code now.
+export function prewarmCrossApp(base) {
+  const root = String(base).replace(/\/$/, "");
+  hint("preconnect", root);
+  hint("prefetch", `${root}/`);
+  if (warm && Date.now() - warm.at < WARM_MS) return;
+  warm = { at: Date.now(), token: createToken() };
 }
 
 // The final address for a link into the sister site at `base` + `path`.

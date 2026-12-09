@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, LayoutGrid } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { supabase } from "@/lib/supabaseClient";
-import { openCrossApp } from "@/lib/crossApp";
+import { openCrossApp, prewarmCrossApp } from "@/lib/crossApp";
 import { SF_MARK_PATH, SF_MARK_VIEWBOX } from "@/components/brand/sfMark";
 import tfMarkBlack from "@/assets/tf-mark-black.svg";
 import tfMarkWhite from "@/assets/tf-mark-white.svg";
@@ -40,12 +40,13 @@ export default function AppSwitcher({ here, otherUrl, signedIn }) {
 
   useEffect(() => {
     if (!open) return;
+    if (signedIn) prewarmCrossApp(otherUrl);
     let live = true;
     supabase.rpc("ecosystem_status").then(({ data }) => {
       if (live && data) { cache = data; setStatus(data); }
     }, () => {});
     return () => { live = false; };
-  }, [open, signedIn]);
+  }, [open, signedIn, otherUrl]);
 
   const cont = status?.continue_course;
   const apps = [

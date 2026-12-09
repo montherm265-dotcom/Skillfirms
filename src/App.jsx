@@ -11,7 +11,7 @@ import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
 
 const Auth = lazy(() => import('@/pages/Auth'));
-const Sso = lazy(() => import('@/pages/Sso'));
+import Sso from '@/pages/Sso';
 const LessonReader = lazy(() => import('@/pages/LessonReader'));
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const SkillPassport = lazy(() => import('@/pages/SkillPassport'));
