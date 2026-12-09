@@ -1,6 +1,9 @@
 import { SF_MARK_PATH, SF_MARK_VIEWBOX } from "@/components/brand/sfMark";
-import HolidayBadge from "@/components/HolidayBadge";
+import HolidayBadge, { HolidayShine } from "@/components/HolidayBadge";
 import { useHolidayLogo } from "@/lib/useHolidayLogo";
+
+// The SF mark as an image, used to mask the holiday shine to its shape.
+const SF_MASK = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SF_MARK_VIEWBOX}"><path d="${SF_MARK_PATH}"/></svg>`)}`;
 
 // The SF mark, in the current text colour (dark on light, white on navy).
 export default function Logo({ className = "h-[18px] w-auto" }) {
@@ -29,9 +32,11 @@ export function LogoMark({ holiday = null, artwork = null, size = 20, alt = "", 
         <>
           <Logo className="h-auto w-full" />
           {alt && <span className="sr-only">{alt}</span>}
+          {holiday && <HolidayShine holiday={holiday} mask={SF_MASK} size={size} />}
           {holiday && <HolidayBadge holiday={holiday} size={size} />}
         </>
       )}
+      {artwork && holiday && <HolidayShine holiday={holiday} mask={artwork.light ?? artwork.dark} size={size} />}
     </span>
   );
 }
