@@ -23,6 +23,7 @@ const CourseDetail = lazy(() => import('@/pages/CourseDetail'));
 const Courses = lazy(() => import('@/pages/Courses'));
 const MyLearning = lazy(() => import('@/pages/MyLearning'));
 const Pro = lazy(() => import('@/pages/Pro'));
+const HolidayLogos = lazy(() => import('@/pages/HolidayLogos'));
 const Experts = lazy(() => import('@/pages/Experts'));
 const Instructor = lazy(() => import('@/pages/Instructor'));
 const Exam = lazy(() => import('@/pages/Exam'));
@@ -65,6 +66,7 @@ export default function App() {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:slug" element={<CourseDetail />} />
                 <Route path="/pro" element={<Pro />} />
+                <Route path="/brand/holiday-logos" element={<HolidayLogos />} />
                 <Route path="/plans" element={<Pro />} />
                 <Route path="/pricing" element={<Pro />} />
                 <Route path="/experts" element={<Experts />} />

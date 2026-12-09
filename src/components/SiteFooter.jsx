@@ -24,7 +24,6 @@ export default function SiteFooter() {
   return (
     <footer className="relative isolate mt-24 overflow-hidden bg-[#050b24] text-white">
       <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-px w-[80%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#6b8cff]/60 to-transparent" />
-      <div aria-hidden className="absolute -top-40 left-1/2 -z-10 h-80 w-[60rem] -translate-x-1/2 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(59,108,230,0.22), transparent)" }} />
       <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div>
@@ -52,7 +51,7 @@ export default function SiteFooter() {
           <p>Every certificate has its own page anyone can check.</p>
         </div>
       </div>
-      <p aria-hidden className="pointer-events-none select-none bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center text-[19vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent">Skillfirms</p>
+      <p aria-hidden className="pointer-events-none select-none bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text text-center text-[19vw] font-bold leading-[0.8] tracking-[-0.06em] text-transparent">Skillfirms</p>
     </footer>
   );
 }

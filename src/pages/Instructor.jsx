@@ -47,7 +47,6 @@ export default function Instructor() {
     <div>
       <Seo title={`${p.display_name}, instructor`} description={p.headline || `Courses taught by ${p.display_name} on Skillfirms.`} />
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0f2350] via-[#1f4189] to-[#3b6ce6] text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
         <div className="relative mx-auto flex max-w-5xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-center">
           <span className="flex h-24 w-24 flex-none items-center justify-center rounded-3xl bg-white text-4xl font-bold text-[#1f4189] shadow-xl">{p.display_name.slice(0, 1)}</span>
           <div className="min-w-0">

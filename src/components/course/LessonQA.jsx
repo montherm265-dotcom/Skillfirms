@@ -17,7 +17,7 @@ const clean = (msg) => String(msg ?? "").replace(/^[a-z_]+: /, "");
 function Answer({ a, onVote }) {
   const ai = a.kind === "ai";
   return (
-    <li className={`rounded-xl p-3 text-sm ${a.instructor ? "border border-[#1f4189]/30 bg-[#1f4189]/[0.05]" : ai ? "bg-gradient-to-br from-[#eef1ff] to-transparent" : "bg-secondary/50"}`}>
+    <li className={`rounded-xl p-3 text-sm ${a.instructor ? "border border-[#1f4189]/30 bg-[#1f4189]/[0.05]" : ai ? "bg-gradient-to-br from-secondary to-transparent" : "bg-secondary/50"}`}>
       <p className="flex flex-wrap items-center gap-1.5 text-xs">
         {ai ? <Sparkles className="h-3.5 w-3.5 text-[#3b6ce6]" /> : null}
         <span className="font-semibold">{a.author}</span>

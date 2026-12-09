@@ -50,6 +50,7 @@ module.exports = {
         ring: 'hsl(var(--ring))',
         brand: 'hsl(var(--brand))',
         success: 'hsl(var(--success))',
+        gold: { DEFAULT: 'hsl(var(--gold))', soft: 'hsl(var(--gold-soft))' },
         warning: 'hsl(var(--warning))',
         // Mastery -- the one accent color in the whole product, spent only
         // on skill confidence / readiness / verification, never on chrome

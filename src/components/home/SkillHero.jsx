@@ -49,20 +49,16 @@ export default function SkillHero({ totals }) {
 
   return (
     <section ref={ref} onMouseMove={move} className="relative isolate overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f3f3ff_0%,#ffffff_70%)] dark:bg-none" />
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-[-18rem] -z-10 h-[46rem] w-[70rem] -translate-x-1/2 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(59,108,230,0.22), transparent)" }} />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-60" style={{ backgroundImage: "linear-gradient(rgba(31,65,137,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(31,65,137,0.06) 1px, transparent 1px)", backgroundSize: "56px 56px", maskImage: "radial-gradient(ellipse 60% 55% at 50% 30%, black, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse 60% 55% at 50% 30%, black, transparent 75%)" }} />
-
       <motion.div style={{ opacity: fade, scale }} className="mx-auto max-w-5xl px-4 pt-14 text-center sm:pt-20">
         <motion.div initial={instant ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-          <a href={TALFIRMS_URL} onClick={crossAppClick(TALFIRMS_URL, "/", { newTab: false })} className="group inline-flex items-center gap-2 rounded-full border border-[#1f4189]/15 bg-white/80 py-1 pl-1 pr-3 text-sm shadow-sm backdrop-blur">
+          <a href={TALFIRMS_URL} onClick={crossAppClick(TALFIRMS_URL, "/", { newTab: false })} className="group inline-flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-3 text-sm">
             <span className="rounded-full bg-[#1f4189] px-2 py-0.5 text-xs font-semibold text-white">Talfirms</span>
             <span className="text-foreground/80"><span className="sm:hidden">Certificates show on Talfirms</span><span className="hidden sm:inline">Every certificate shows on your Talfirms profile</span></span>
             <ChevronRight className="h-4 w-4 text-[#1f4189] transition-transform group-hover:translate-x-0.5" />
           </a>
         </motion.div>
 
-        <h1 className="mx-auto mt-7 max-w-4xl text-[2.9rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-[#00041d] sm:text-7xl lg:text-[5.4rem] dark:text-white">
+        <h1 className="mx-auto mt-7 max-w-4xl text-[2.9rem] font-medium leading-[1.02] tracking-[-0.02em] text-[#00041d] sm:text-7xl lg:text-[5.4rem] dark:text-white">
           {tr("Learn the job.").split(" ").map((w, i) => (
             <motion.span key={i} className="inline-block pr-[0.22em]" initial={instant ? false : { opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.8, delay: 0.1 + i * 0.07, ease }}>{w}</motion.span>
           ))}

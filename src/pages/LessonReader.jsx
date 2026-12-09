@@ -256,7 +256,7 @@ export default function LessonReader() {
         <article className="min-w-0 max-w-[46rem]">
           <Link to={`/courses/${slug}`} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground lg:hidden"><ArrowLeft className="h-4 w-4" />{course.title}</Link>
           <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#1f4189]/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#1f4189] lg:mt-0">Lesson {index + 1} of {modules.length}</p>
-          <h1 className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-4xl">{mod.title}</h1>
+          <h1 className="mt-4 text-3xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-4xl">{mod.title}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{minutes ?? mod.duration_minutes} min read</span>
             {thisDone && <span className="inline-flex items-center gap-1 text-mastery"><Check className="h-3.5 w-3.5" />Passed</span>}
@@ -272,7 +272,7 @@ export default function LessonReader() {
           {lesson === null && locked && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-8 overflow-hidden rounded-2xl bg-[#050b24] p-8 text-center text-white">
               <Lock className="mx-auto h-8 w-8 text-[#9db7ff]" />
-              <p className="mt-3 text-2xl font-extrabold tracking-[-0.03em]">This lesson is part of the full course</p>
+              <p className="mt-3 text-2xl font-bold tracking-[-0.03em]">This lesson is part of the full course</p>
               <p className="mx-auto mt-1 max-w-md text-sm text-white/70">Lesson 1 is a free preview. Get every lesson, the graded checks and the certificate for {priceLabel(course.price_cents)}.</p>
               <Link to={`/courses/${slug}`}><Button className="mt-5 bg-mastery text-mastery-foreground hover:bg-mastery/90">See the course</Button></Link>
             </motion.div>
@@ -302,13 +302,13 @@ export default function LessonReader() {
 
               {body.sections.map((s, i) => (
                 <section key={i} className="mt-12">
-                  <h2 className="flex items-baseline gap-3 text-2xl font-extrabold tracking-[-0.03em]"><span className="text-sm font-bold tabular-nums text-[#3b6ce6]">{String(i + 1).padStart(2, "0")}</span>{s.heading}</h2>
+                  <h2 className="flex items-baseline gap-3 text-2xl font-bold tracking-[-0.03em]"><span className="text-sm font-bold tabular-nums text-[#3b6ce6]">{String(i + 1).padStart(2, "0")}</span>{s.heading}</h2>
                   <div className="text-[17px] leading-[1.75] text-foreground/85 [overflow-wrap:anywhere]"><Prose text={s.body} /></div>
                 </section>
               ))}
 
               {body.example?.body && (
-                <section className="mt-12 rounded-3xl border border-[#1f4189]/15 bg-[radial-gradient(120%_120%_at_0%_0%,#eef1ff,transparent_70%)] p-6 sm:p-8 dark:bg-none">
+                <section className="mt-12 rounded-3xl border border-[#1f4189]/15 bg-secondary p-6 sm:p-8 dark:bg-none">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mastery"><BookOpen className="h-4 w-4" />Worked example</p>
                   <h3 className="mt-2 font-display text-lg font-semibold">{body.example.title}</h3>
                   <div className="text-[15px] text-foreground/90"><Prose text={body.example.body} /></div>
@@ -422,7 +422,7 @@ export default function LessonReader() {
                 <motion.section initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease }}
                   className="mt-8 overflow-hidden rounded-2xl bg-primary p-6 text-primary-foreground">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-mastery"><Award className="h-4 w-4" />Course complete</p>
-                  <p className="mt-2 text-2xl font-extrabold tracking-[-0.03em]">You've earned your {course.title} certificate</p>
+                  <p className="mt-2 text-2xl font-bold tracking-[-0.03em]">You've earned your {course.title} certificate</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button className="bg-mastery text-mastery-foreground hover:bg-mastery/90" onClick={() => navigate(`/credentials/${credentialCode}`)}>See your certificate</Button>
                     {hiring.some((h) => !h.sent) && (

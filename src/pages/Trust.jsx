@@ -98,7 +98,7 @@ export default function Trust() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <Reveal>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#1f4189]">Standards</p>
-          <h2 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">Where each one <span className="mark">really stands.</span></h2>
+          <h2 className="mt-3 text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl">Where each one <span className="mark">really stands.</span></h2>
           <p className="mt-4 max-w-2xl rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
             <CircleDashed className="mr-1.5 inline h-4 w-4 text-[#1f4189]" />
             {PRODUCT} does not hold ISO or SOC certificates yet. Those are issued by independent auditors after an inspection, and ours hasn't happened. What's below is what is in place today and what is ready for that audit. We'll update this page the day a certificate is issued.
@@ -123,7 +123,7 @@ export default function Trust() {
 
       <section className="bg-[#f3f3ff] py-16 dark:bg-card">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal><h2 className="max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl">What protects your data today.</h2></Reveal>
+          <Reveal><h2 className="max-w-2xl text-4xl font-bold leading-[1.05] tracking-[-0.04em] sm:text-5xl">What protects your data today.</h2></Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CONTROLS.map((c, i) => (
               <Reveal key={c.t} delay={(i % 4) * 0.06} className="rounded-3xl border border-border bg-card p-5">
@@ -138,7 +138,7 @@ export default function Trust() {
 
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
         <Reveal>
-          <h2 className="text-3xl font-extrabold tracking-[-0.03em]">Your rights, in two buttons</h2>
+          <h2 className="text-3xl font-bold tracking-[-0.03em]">Your rights, in two buttons</h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">Wherever you live, you can take a copy of everything we hold about you, or delete your account. Deleting hides your profile at once and erases your personal details within 30 days.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link to="/settings" className="inline-flex items-center gap-2 rounded-full bg-[#00041d] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1f4189]"><Download className="h-4 w-4" />Open Settings → Your data</Link>
@@ -146,7 +146,7 @@ export default function Trust() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="text-3xl font-extrabold tracking-[-0.03em]">Who handles data for us</h2>
+          <h2 className="text-3xl font-bold tracking-[-0.03em]">Who handles data for us</h2>
           <ul className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card text-sm">
             {SUBPROCESSORS.map(([n, w, where]) => (
               <li key={n} className="flex items-center justify-between gap-3 px-4 py-3">
@@ -160,11 +160,10 @@ export default function Trust() {
 
       <section id="report" className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6">
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#050b24] p-8 text-white sm:p-12">
-          <div aria-hidden className="absolute -right-20 -top-24 -z-10 h-96 w-96 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(59,108,230,0.45), transparent)" }} />
           <div className="grid gap-10 lg:grid-cols-2">
             <div>
               <Bug className="h-8 w-8 text-[#9db7ff]" />
-              <h2 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em]">Found a security problem? <span className="bg-gradient-to-r from-[#c9d7ff] to-[#5b8ef5] bg-clip-text text-transparent">Tell us first.</span></h2>
+              <h2 className="mt-4 text-4xl font-bold leading-[1.05] tracking-[-0.04em]">Found a security problem? <span className="bg-gradient-to-r from-[#c9d7ff] to-[#5b8ef5] bg-clip-text text-transparent">Tell us first.</span></h2>
               <p className="mt-4 max-w-md text-white/65">Reports go straight to our security queue. Please give us time to fix it before telling anyone else, don't access other people's data beyond what's needed to show the problem, and we won't take action against good-faith research.</p>
             </div>
             <ReportForm />

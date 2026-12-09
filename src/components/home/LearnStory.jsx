@@ -10,11 +10,11 @@ const STEPS = [
   { kicker: "Learn", title: "Learn from people who do the job.", text: "Every course is taught by someone who does the job. Stuck on a lesson? Ask a question: AI answers first, and people who know answer too.",
     card: <><p className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-[#1f4189]" />Ask a question</p><p className="mt-1.5 rounded-lg bg-[#f3f5ff] px-2 py-1.5 text-xs">Why does a JOIN double my totals?</p><p className="mt-1 text-xs text-muted-foreground">Because one store matched two rows…</p></> },
   { kicker: "Pass", title: "Pass a graded check every lesson.", text: "You can't click your way through. Every lesson ends in a check you have to pass, with no copy-paste.",
-    card: <><p className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 text-[#1f4189]" />Lesson 3 check</p><p className="mt-1 text-3xl font-extrabold tabular-nums text-[#00041d]">3 / 3</p><p className="text-xs text-muted-foreground">Passed on the first try</p></> },
+    card: <><p className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 text-[#1f4189]" />Lesson 3 check</p><p className="mt-1 text-3xl font-bold tabular-nums text-[#00041d]">3 / 3</p><p className="text-xs text-muted-foreground">Passed on the first try</p></> },
   { kicker: "Certify", title: "Earn a certificate anyone can check.", text: "Every certificate has its own page and code, saying what you passed and who taught it. Employers can verify it in seconds.",
     card: <><p className="flex items-center gap-2 text-sm font-semibold"><Award className="h-4 w-4 text-[#1f4189]" />Certificate · SF-8K2P4Q</p><p className="mt-1 text-xs text-muted-foreground">Data Analysis with SQL · 88%</p><p className="mt-2 inline-flex rounded-full bg-[#1f4189]/10 px-2 py-0.5 text-[11px] font-semibold text-[#1f4189]">Taught by an expert</p></> },
   { kicker: "Get hired", title: "Walk it straight into a job.", text: "Your certificate shows on Talfirms as verified proof. Jobs that need the skill find you, and your fit score goes up.",
-    card: <><p className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4 text-[#1f4189]" />Verified on Talfirms</p><p className="mt-1 text-xs text-muted-foreground">Job fit</p><p className="text-2xl font-extrabold tabular-nums text-[#00041d]">64% → 82%</p></> },
+    card: <><p className="flex items-center gap-2 text-sm font-semibold"><ShieldCheck className="h-4 w-4 text-[#1f4189]" />Verified on Talfirms</p><p className="mt-1 text-xs text-muted-foreground">Job fit</p><p className="text-2xl font-bold tabular-nums text-[#00041d]">64% → 82%</p></> },
 ];
 
 // The learning journey, Apple-style: the screen holds while you scroll, a new
@@ -31,10 +31,10 @@ export default function LearnStory() {
       <section ref={ref} className="relative hidden lg:block" style={{ height: `${STEPS.length * 85}vh` }}>
         <div className="sticky top-16 flex h-[calc(100vh-4rem)] items-center">
           <div className="mx-auto grid w-full max-w-6xl grid-cols-2 items-center gap-16 px-6">
-            <div className="relative aspect-[4/5] max-h-[78vh] overflow-hidden rounded-[2.5rem] bg-[radial-gradient(120%_90%_at_50%_0%,#eef1ff_0%,#dfe5ff_55%,#c9d3fb_100%)] shadow-[0_40px_80px_-40px_rgba(10,20,51,0.45)]">
+            <div className="relative aspect-[4/5] max-h-[78vh] overflow-hidden rounded-[2.5rem] bg-secondary shadow-[0_40px_80px_-40px_rgba(10,20,51,0.45)]">
               <div aria-hidden className="absolute inset-0 opacity-50" style={{ backgroundImage: "radial-gradient(rgba(31,65,137,0.12) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
               <AnimatePresence mode="wait">
-                <motion.p key={`n-${i}`} aria-hidden className="pointer-events-none absolute -bottom-10 -right-4 select-none text-[22rem] font-extrabold leading-none tracking-[-0.08em] text-[#1f4189]/[0.08]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.6, ease }}>
+                <motion.p key={`n-${i}`} aria-hidden className="pointer-events-none absolute -bottom-10 -right-4 select-none text-[22rem] font-bold leading-none tracking-[-0.08em] text-[#1f4189]/[0.08]" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.6, ease }}>
                   {String(i + 1).padStart(2, "0")}
                 </motion.p>
               </AnimatePresence>
@@ -61,7 +61,7 @@ export default function LearnStory() {
               <AnimatePresence mode="wait">
                 <motion.div key={i} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -24 }} transition={{ duration: 0.5, ease }}>
                   <p className="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-[#1f4189]">{String(i + 1).padStart(2, "0")} · {s.kicker}</p>
-                  <h2 className="mt-3 text-5xl font-extrabold leading-[1.05] tracking-[-0.04em] text-[#00041d] dark:text-white xl:text-6xl">{s.title}</h2>
+                  <h2 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-0.04em] text-[#00041d] dark:text-white xl:text-6xl">{s.title}</h2>
                   <p className="mt-5 max-w-md text-xl leading-relaxed text-muted-foreground">{s.text}</p>
                 </motion.div>
               </AnimatePresence>
@@ -74,9 +74,9 @@ export default function LearnStory() {
       <section className="mx-auto mt-16 max-w-xl space-y-5 px-4 lg:hidden">
         {STEPS.map((x, k) => (
           <motion.div key={x.kicker} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.6, ease }}
-            className="overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_50%_0%,#eef1ff_0%,#dfe5ff_60%,#cfd8fb_100%)] p-6">
+            className="overflow-hidden rounded-[2rem] bg-secondary p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#1f4189]">{String(k + 1).padStart(2, "0")} · {x.kicker}</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-[#00041d]">{x.title}</h2>
+            <h2 className="mt-2 text-3xl font-bold leading-tight tracking-[-0.03em] text-[#00041d]">{x.title}</h2>
             <p className="mt-2 text-muted-foreground">{x.text}</p>
             <div className="mx-auto mt-5 w-full max-w-xs rounded-2xl border border-white/70 bg-white/90 p-4 text-left shadow-[0_20px_50px_-20px_rgba(10,20,51,0.4)]">{x.card}</div>
           </motion.div>

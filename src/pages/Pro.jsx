@@ -56,14 +56,14 @@ export default function Pro() {
         sub="Expert courses cost what the expert sets, paid once. AI-taught basics are free. Ask AI a few free questions every day; want more, buy a pack once and keep the questions for any course.">
         {user && allowance && (
           <div className="mx-auto grid max-w-md grid-cols-2 gap-3 text-left">
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-4"><p className="text-xs text-white/60">Free today</p><p className="text-2xl font-extrabold">{allowance.left} of {allowance.perDay}</p></div>
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-4"><p className="text-xs text-white/60">Saved questions</p><p className="text-2xl font-extrabold">{wallet?.balance ?? allowance.saved ?? 0}</p></div>
+            <div className="rounded-2xl border border-white/15 bg-white/5 p-4"><p className="text-xs text-white/60">Free today</p><p className="text-2xl font-bold">{allowance.left} of {allowance.perDay}</p></div>
+            <div className="rounded-2xl border border-white/15 bg-white/5 p-4"><p className="text-xs text-white/60">Saved questions</p><p className="text-2xl font-bold">{wallet?.balance ?? allowance.saved ?? 0}</p></div>
           </div>
         )}
       </PageHero>
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="text-3xl font-extrabold tracking-[-0.03em]">AI question packs</h2>
+        <h2 className="text-3xl font-bold tracking-[-0.03em]">AI question packs</h2>
         <p className="mt-1 text-sm text-muted-foreground">Used only after your free questions for the day run out. Saved questions never expire and work in every course.</p>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {(packs ?? [{ pack: "a" }, { pack: "b" }, { pack: "c" }]).map((p, i) => {
@@ -73,10 +73,9 @@ export default function Pro() {
               <motion.div key={p.pack} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.5, ease }}
                 whileHover={{ y: -4 }}
                 className={`relative isolate flex flex-col overflow-hidden rounded-3xl border p-6 ${isBest ? "border-[#1f4189] bg-[#050b24] text-white shadow-[0_40px_80px_-30px_rgba(31,65,137,0.7)]" : "border-border bg-card hover:shadow-[0_30px_60px_-35px_rgba(10,20,51,0.5)]"}`}>
-                {isBest && <div aria-hidden className="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(59,108,230,0.55), transparent)" }} />}
                 {isBest && <span className="mb-3 self-start rounded-full bg-gradient-to-r from-[#3b6ce6] to-[#6b8cff] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">Best value</span>}
-                <p className="flex items-baseline gap-2"><span className="text-6xl font-extrabold tracking-[-0.04em]">{p.questions ?? "–"}</span><span className={`text-sm ${isBest ? "text-white/55" : "text-muted-foreground"}`}>questions</span></p>
-                <p className="mt-3 text-3xl font-extrabold tracking-tight">{dollars(p.price_cents)}</p>
+                <p className="flex items-baseline gap-2"><span className="text-6xl font-bold tracking-[-0.04em]">{p.questions ?? "–"}</span><span className={`text-sm ${isBest ? "text-white/55" : "text-muted-foreground"}`}>questions</span></p>
+                <p className="mt-3 text-3xl font-bold tracking-tight">{dollars(p.price_cents)}</p>
                 <p className={`text-xs ${isBest ? "text-white/55" : "text-muted-foreground"}`}>{p.questions ? `${(p.price_cents / p.questions).toFixed(1)}¢ a question · paid once` : ""}</p>
                 <ul className={`mt-5 space-y-2 text-sm ${isBest ? "text-white/85" : ""}`}>
                   <li className="flex gap-2"><PiggyBank className={`mt-0.5 h-4 w-4 flex-none ${isBest ? "text-[#9db7ff]" : "text-mastery"}`} />Saved to your balance, never expire</li>
@@ -116,8 +115,7 @@ export default function Pro() {
         </section>
 
         <section className="relative isolate mt-10 overflow-hidden rounded-[2rem] bg-[#050b24] p-8 text-center text-white sm:p-12">
-          <div aria-hidden className="absolute left-1/2 top-[-8rem] -z-10 h-72 w-[40rem] -translate-x-1/2 rounded-full blur-3xl" style={{ background: "radial-gradient(closest-side, rgba(59,108,230,0.45), transparent)" }} />
-          <p className="text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">Know the work? <span className="bg-gradient-to-r from-[#c9d7ff] to-[#5b8ef5] bg-clip-text text-transparent">Teach on Skillfirms.</span></p>
+          <p className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Know the work? <span className="bg-gradient-to-r from-[#c9d7ff] to-[#5b8ef5] bg-clip-text text-transparent">Teach on Skillfirms.</span></p>
           <p className="mx-auto mt-3 max-w-xl text-white/65">Set your own price and change it any time. Keep {EXPERT_SHARE.marketplace}% of net revenue when we find the learner, {EXPERT_SHARE.expert_link}% through your own link, and share {EXPERT_SHARE.team_pool}% of company team-training money.</p>
           <Link to="/experts"><Button className="mt-6 h-11 rounded-full bg-white px-6 text-[#050b24] hover:bg-[#c9d7ff]">Become an expert</Button></Link>
         </section>

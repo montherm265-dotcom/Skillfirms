@@ -52,7 +52,7 @@ export default function CourseCover({ course, className = "", size = "md", phone
             </div>
             <div className="flex items-end gap-2.5">
               <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm"><Icon className="h-[18px] w-[18px]" strokeWidth={1.8} /></span>
-              <p className="line-clamp-3 min-w-0 pr-6 text-[17px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">{coverTitle(course.title)}</p>
+              <p className="line-clamp-3 min-w-0 pr-6 text-[17px] font-bold leading-[1.1] tracking-[-0.02em] text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">{coverTitle(course.title)}</p>
             </div>
           </div>
         </>

@@ -70,7 +70,7 @@ export default function Home() {
       {mine.length > 0 && (
         <section className="mx-auto max-w-8xl px-4 pt-12 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-extrabold tracking-[-0.03em]">Continue learning</h2>
+            <h2 className="text-2xl font-bold tracking-[-0.03em]">Continue learning</h2>
             <Link to="/my-learning" className="group inline-flex items-center gap-1.5 text-sm font-semibold">My learning<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /></Link>
           </div>
           <div className="no-scrollbar -mx-4 mt-4 flex snap-x scroll-px-4 sm:scroll-px-0 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
@@ -93,7 +93,7 @@ export default function Home() {
       {/* Courses, one subject at a time */}
       {rows.length > 0 && (
         <section className="mx-auto max-w-8xl px-4 pt-12 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">Skills for the job you want</h2>
+          <h2 className="text-2xl font-bold tracking-[-0.03em] sm:text-3xl">Skills for the job you want</h2>
           <p className="mt-1 text-sm text-muted-foreground">Pick a field. Every course ends each lesson in a check you have to pass.</p>
           <div role="tablist" aria-label="Subjects" className="no-scrollbar -mx-4 mt-5 flex gap-6 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:px-0">
             {rows.map(({ cat, list }) => {
@@ -129,9 +129,8 @@ export default function Home() {
       {/* Why different */}
       <section className="mx-auto mt-20 max-w-8xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-[2rem] bg-[#050b24] p-6 text-white sm:p-12">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full blur-3xl" style={{ background: "radial-gradient(circle, rgba(59,108,230,0.45), transparent 65%)" }} />
           <p className="eyebrow text-[#9db7ff]">Not just another course site</p>
-          <h2 className="relative mt-2 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-5xl">A certificate that counts for something, because the jobs are next door.</h2>
+          <h2 className="relative mt-2 max-w-2xl text-3xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl">A certificate that counts for something, because the jobs are next door.</h2>
           <div className="relative mt-8 grid gap-6 sm:grid-cols-3">
             {[
               { icon: ListChecks, t: "Graded, not clicked through", d: "You can't finish a course by pressing Next. Each lesson ends in a check you have to pass." },
@@ -182,11 +181,11 @@ function GoalBox({ user }) {
 
   return (
     <section className="mx-auto max-w-8xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#1f4189]/15 bg-[radial-gradient(120%_100%_at_50%_0%,#eef1ff_0%,#ffffff_65%)] px-5 py-14 sm:px-12 dark:bg-none">
+      <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#1f4189]/15 bg-secondary px-5 py-14 sm:px-12 dark:bg-none">
       <div aria-hidden className="absolute inset-0 -z-10 opacity-60" style={{ backgroundImage: "linear-gradient(rgba(31,65,137,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(31,65,137,0.06) 1px, transparent 1px)", backgroundSize: "48px 48px", maskImage: "radial-gradient(ellipse 60% 70% at 50% 0%, black, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse 60% 70% at 50% 0%, black, transparent 75%)" }} />
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#1f4189]">Not sure where to start?</p>
-        <h2 className="mt-3 text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">Tell us where you <span className="mark">want to go.</span></h2>
+        <h2 className="mt-3 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">Tell us where you <span className="mark">want to go.</span></h2>
         <p className="mt-4 text-lg text-muted-foreground">We match your goal to a real role, show which skills you're missing, and build the path of courses to close the gap.</p>
       </div>
       <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl">

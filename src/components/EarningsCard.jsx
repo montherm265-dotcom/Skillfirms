@@ -34,7 +34,7 @@ export default function EarningsCard() {
         {tiles.map(([label, cents, note]) => (
           <div key={label} className="rounded-xl bg-secondary/50 p-3">
             <p className="text-xs text-muted-foreground">{label}</p>
-            <p className="mt-0.5 text-2xl font-extrabold tracking-tight tabular-nums">{usd(cents)}</p>
+            <p className="mt-0.5 text-2xl font-bold tracking-tight tabular-nums">{usd(cents)}</p>
             <p className="text-[11px] text-muted-foreground">{note}</p>
           </div>
         ))}

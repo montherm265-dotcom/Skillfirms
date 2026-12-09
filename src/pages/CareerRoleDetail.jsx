@@ -103,7 +103,7 @@ export default function CareerRoleDetail() {
         breadcrumb={[{ label: "Career paths", path: "/roles" }, { label: role.title }]}
       />
 
-      <section className="border-b border-border bg-gradient-to-b from-[#eef1ff] to-background">
+      <section className="border-b border-border bg-gradient-to-b from-secondary to-background">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
           <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <Link to="/roles" className="hover:text-foreground hover:underline">Career paths</Link><span aria-hidden="true">›</span><span>{role.industry}</span>

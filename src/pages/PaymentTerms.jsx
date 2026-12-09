@@ -10,7 +10,7 @@ export default function PaymentTerms() {
     <div className="section-pad">
       <Seo title="Payments, refunds and tutor terms" description="How expert interviews, course purchases, refunds and tutor payouts work on Talfirms and Skillfirms." canonical="/terms/payments" />
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-3xl font-extrabold tracking-[-0.03em]">Payments, refunds and tutor terms</h1>
+        <h1 className="text-3xl font-bold tracking-[-0.03em]">Payments, refunds and tutor terms</h1>
         <p className="mt-2 text-sm text-muted-foreground">Last updated: November 2026. These add to the main <a href="/terms" className="text-primary hover:underline">Terms of Service</a> and apply on both Talfirms and Skillfirms.</p>
         <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
           Card payments aren't switched on yet. Until they are, nothing here is charged and no payouts are made. These terms apply from the day payments open, and we'll say so in the app.

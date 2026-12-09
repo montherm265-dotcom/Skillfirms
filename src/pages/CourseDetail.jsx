@@ -198,7 +198,6 @@ export default function CourseDetail() {
 
       {/* Top: what it is, who teaches it, one big button. */}
       <section className="dark relative isolate overflow-hidden border-b border-border bg-[#050b24] text-foreground">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, rgba(59,108,230,0.35), transparent 65%)" }} />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:px-8 lg:py-12">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
@@ -206,7 +205,7 @@ export default function CourseDetail() {
               <Link to={`/courses?category=${course.category?.id}`} className="hover:text-foreground hover:underline">{course.category?.label}</Link>
             </p>
             <ProviderLine course={course} className="mt-5" />
-            <h1 className="mt-2 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem]">{course.title}</h1>
+            <h1 className="mt-2 max-w-3xl text-3xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-[2.6rem]">{course.title}</h1>
             {course.description && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-foreground/75">{course.description}</p>}
             {realExpert ? (
               <p className="mt-4 flex items-center gap-2 text-sm">
@@ -443,7 +442,7 @@ function JobsUnlocked({ jobs, course }) {
     <section className="mt-10 overflow-hidden rounded-2xl border border-mastery/30 bg-gradient-to-br from-mastery/10 via-card to-card">
       <div className="p-5 sm:p-6">
         <p className="eyebrow text-mastery">Skill Bridge</p>
-        <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.03em]">{jobs.jobs_total} open job{jobs.jobs_total === 1 ? "" : "s"} on Talfirms ask for these skills</h2>
+        <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em]">{jobs.jobs_total} open job{jobs.jobs_total === 1 ? "" : "s"} on Talfirms ask for these skills</h2>
         {jobs.gap_jobs > 0 && <p className="mt-1 text-sm">You're missing them on <span className="font-semibold">{jobs.gap_jobs}</span>. This course fills that gap.</p>}
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {jobs.jobs.map((j) => {
@@ -508,7 +507,7 @@ function Reviews({ course, reviews, onSaved }) {
 
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-extrabold tracking-[-0.03em]">Learner reviews</h2>
+      <h2 className="text-2xl font-bold tracking-[-0.03em]">Learner reviews</h2>
       {total === 0 ? (
         <p className="mt-2 text-sm text-muted-foreground">No reviews yet. Only people who have passed at least one lesson can review, so every review comes from someone who did the work.</p>
       ) : (

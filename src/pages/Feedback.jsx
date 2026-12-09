@@ -49,7 +49,7 @@ export default function Feedback() {
   return (
     <div className="section-pad mx-auto max-w-2xl">
       <Seo title="Send feedback" canonical="/feedback" />
-      <h1 className="text-3xl font-extrabold tracking-[-0.03em]">Send feedback</h1>
+      <h1 className="text-3xl font-bold tracking-[-0.03em]">Send feedback</h1>
       <p className="mt-1 text-muted-foreground">Found a bug, got stuck, or have an idea? Tell us. A person reads every message, and you'll see here what happened to it.</p>
 
       {!user ? (

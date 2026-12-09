@@ -53,7 +53,7 @@ export default function TutorTools({ courseId }) {
   return (
     <section className="space-y-6 rounded-2xl border border-border bg-card p-5">
       <div>
-        <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-[-0.03em]"><BarChart3 className="h-5 w-5 text-mastery" />How learners are doing</h2>
+        <h2 className="flex items-center gap-2 text-xl font-bold tracking-[-0.03em]"><BarChart3 className="h-5 w-5 text-mastery" />How learners are doing</h2>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[["Enrolled", stats.enrolled], ["Started", stats.started], ["Finished", stats.completed], ["Finish rate", stats.completion_pct != null ? `${stats.completion_pct}%` : "—"]].map(([l, v]) => (
             <div key={l} className="rounded-xl bg-secondary/50 p-3"><p className="text-2xl font-bold">{v}</p><p className="text-xs text-muted-foreground">{l}</p></div>

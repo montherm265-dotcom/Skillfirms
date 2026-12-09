@@ -22,7 +22,7 @@ export default function EmptyState({ icon: Icon, title, description, action }) {
           </span>
         </span>
       )}
-      {title && <p className="text-2xl font-extrabold tracking-[-0.03em] text-foreground">{title}</p>}
+      {title && <p className="text-2xl font-bold tracking-[-0.03em] text-foreground">{title}</p>}
       {description && <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </motion.div>

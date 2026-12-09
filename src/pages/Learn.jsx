@@ -19,7 +19,7 @@ function PickSkill() {
   const go = (skill) => { if (skill.trim()) setParams({ skills: skill.trim() }); };
   return (
     <div className="text-center">
-      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">What do you want to <span className="mark">learn?</span></h1>
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">What do you want to <span className="mark">learn?</span></h1>
       <p className="mt-2 text-muted-foreground">Name a skill and we'll line up the courses for it, shortest path first.</p>
       <form onSubmit={(e) => { e.preventDefault(); go(q); }} className="mx-auto mt-6 flex max-w-lg gap-2 rounded-full border border-border bg-card p-1.5 shadow-sm">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. SQL, URS, Agile" className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none" aria-label="Skill" />
@@ -102,7 +102,7 @@ export default function Learn() {
           <PickSkill />
         ) : (
           <>
-            <h1 className="text-2xl font-extrabold tracking-[-0.03em]">Learn {joinLabels(labels)}</h1>
+            <h1 className="text-2xl font-bold tracking-[-0.03em]">Learn {joinLabels(labels)}</h1>
             {goal && <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground"><Target className="h-4 w-4 flex-none" /><span>{goal}.</span></p>}
 
             {error ? (

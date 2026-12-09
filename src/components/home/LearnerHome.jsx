@@ -124,9 +124,8 @@ export default function LearnerHome() {
       ) : (
         <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="relative overflow-hidden rounded-2xl bg-[#050b24] p-6 text-white sm:p-8">
-            <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full blur-3xl" style={{ background: "radial-gradient(circle, rgba(59,108,230,0.55), transparent 65%)" }} />
             <p className="relative text-xs font-semibold uppercase tracking-[0.14em] text-[#9db7ff]">Your first course</p>
-            <h2 className="relative mt-2 max-w-lg text-2xl font-extrabold leading-tight tracking-[-0.03em] sm:text-3xl">Learn one skill a job asks for. Pass the checks. Show it on Talfirms.</h2>
+            <h2 className="relative mt-2 max-w-lg text-2xl font-bold leading-tight tracking-[-0.03em] sm:text-3xl">Learn one skill a job asks for. Pass the checks. Show it on Talfirms.</h2>
             <p className="relative mt-2 max-w-lg text-sm text-white/70">Every lesson ends in a check you have to pass, so a finished course means something.</p>
             <div className="relative mt-5 flex flex-wrap gap-2">
               <Link to="/courses" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-sm font-semibold text-[#00041d] hover:bg-[#e8f0ff]">Browse courses<ArrowRight className="h-4 w-4" /></Link>
