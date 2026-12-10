@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { supabase, isSupabaseConfigured } from '@/lib/supabaseClient';
+import { redeemEmailLink } from '@/lib/emailLink';
 import { identifyUser, trackEvent } from '@/lib/monitoring';
 import { assertPasswordNotLeaked } from '@/lib/leakedPassword';
 
@@ -43,7 +44,7 @@ export function AuthProvider({ children }) {
       return;
     }
 
-    supabase.auth.getSession().then(({ data }) => {
+    redeemEmailLink(supabase).then(() => supabase.auth.getSession()).then(({ data }) => {
       setSession(data.session ?? null);
       identifyUser(data.session?.user?.id ?? null);
       loadProfile(data.session?.user?.id).finally(() => setLoading(false));
