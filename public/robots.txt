@@ -31,4 +31,4 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
-Sitemap: https://yzxznyrjnplwgruqahxt.supabase.co/functions/v1/skillfirms-sitemap
+Sitemap: https://skillfirms.com/sitemap.xml
