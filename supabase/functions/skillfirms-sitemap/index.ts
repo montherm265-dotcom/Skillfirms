@@ -22,19 +22,26 @@ function urlEntry(loc: string, priority: string) {
 Deno.serve(async () => {
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  const [roles, courses, missions] = await Promise.all([
+  const [roles, courses] = await Promise.all([
     supabase.from('skillfirms_career_roles').select('slug').limit(MAX_PER_TYPE),
     supabase.from('skillfirms_courses').select('slug').eq('status', 'published').limit(MAX_PER_TYPE),
-    supabase.from('skillfirms_missions').select('slug').eq('status', 'published').limit(MAX_PER_TYPE),
   ]);
 
+  // Missions now redirect to /courses, so they're no longer listed.
   const entries = [
     urlEntry('/', '1.0'),
+    urlEntry('/courses', '0.9'),
     urlEntry('/roles', '0.8'),
-    urlEntry('/missions', '0.8'),
+    urlEntry('/learn', '0.7'),
+    urlEntry('/targets', '0.6'),
+    urlEntry('/experts', '0.6'),
+    urlEntry('/pricing', '0.6'),
+    urlEntry('/team', '0.5'),
+    urlEntry('/trust', '0.4'),
+    urlEntry('/privacy', '0.2'),
+    urlEntry('/terms', '0.2'),
     ...(roles.data ?? []).map((r) => urlEntry(`/roles/${r.slug}`, '0.7')),
-    ...(courses.data ?? []).map((c) => urlEntry(`/courses/${c.slug}`, '0.7')),
-    ...(missions.data ?? []).map((m) => urlEntry(`/missions/${m.slug}`, '0.6')),
+    ...(courses.data ?? []).map((c) => urlEntry(`/courses/${c.slug}`, '0.8')),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>`;
