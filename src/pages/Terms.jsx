@@ -40,7 +40,7 @@ export default function Terms() {
               <li>You must provide accurate information and keep your login credentials secure.</li>
               <li>You're responsible for activity under your account.</li>
               <li>One person, one account — accounts may not be shared or transferred.</li>
-              <li>You must be legally able to enter a binding contract in your jurisdiction to use Skillfirms.</li>
+              <li>You must be at least 16 years old to use Skillfirms, and legally able to enter a binding contract in your jurisdiction.</li>
             </ul>
           </section>
 

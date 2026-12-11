@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import Turnstile, { turnstileOn } from "@/components/Turnstile";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 import AuthLayout from "@/components/AuthLayout";
@@ -24,13 +25,18 @@ export default function Auth() {
   const from = (nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null)
     || (location.state?.from?.pathname ? `${location.state.from.pathname}${location.state.from.search || ""}` : null) || "/dashboard";
 
+  // Bot check: a token works once, so a fresh check runs after each try.
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError(null);
+    if (turnstileOn && !captchaToken) { setError("One moment: we're checking you're not a bot."); return; }
     setSubmitting(true);
     try {
       if (mode === "signup") {
-        const result = await signUp({ email, password, displayName });
+        const result = await signUp({ email, password, displayName, captchaToken });
         if (result.needsEmailConfirmation) {
           setMode("signin");
           setPassword("");
@@ -39,13 +45,14 @@ export default function Auth() {
           navigate(from, { replace: true });
         }
       } else {
-        await signIn({ email, password });
+        await signIn({ email, password, captchaToken });
         navigate(from, { replace: true });
       }
     } catch (err) {
       setError(err.message);
     } finally {
       setSubmitting(false);
+      if (turnstileOn) { setCaptchaToken(null); setCaptchaKey((k) => k + 1); }
     }
   }
 
@@ -80,7 +87,9 @@ export default function Auth() {
           )}
           <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className="h-12 rounded-2xl text-base" />
           <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className="h-12 rounded-2xl text-base" />
+          <Turnstile key={captchaKey} onToken={setCaptchaToken} />
           {error && <p className="text-sm text-destructive">{error}</p>}
+          {mode === "signup" && <p className="text-xs text-muted-foreground">By creating an account you confirm you're 16 or older and agree to the <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link>.</p>}
           <Button type="submit" disabled={submitting} className="h-12 w-full rounded-2xl text-base">{submitting ? "Please wait…" : mode === "signup" ? "Create account" : "Sign in"}</Button>
         </form>
       </AuthLayout>

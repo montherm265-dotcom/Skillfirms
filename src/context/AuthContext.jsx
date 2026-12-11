@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
     return () => sub.subscription.unsubscribe();
   }, [loadProfile, loadExpertStatus]);
 
-  const signUp = useCallback(async ({ email, password, displayName }) => {
+  const signUp = useCallback(async ({ email, password, displayName, captchaToken }) => {
     await assertPasswordNotLeaked(password);
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -77,6 +77,7 @@ export function AuthProvider({ children }) {
         // Auth project's Site URL -- a stale localhost placeholder.
         // Point it at wherever this signup actually happened instead.
         emailRedirectTo: window.location.origin,
+        ...(captchaToken ? { captchaToken } : {}),
       },
     });
     if (error) throw error;
@@ -88,8 +89,8 @@ export function AuthProvider({ children }) {
     return { ...data, needsEmailConfirmation: !data.session };
   }, [loadProfile]);
 
-  const signIn = useCallback(async ({ email, password }) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  const signIn = useCallback(async ({ email, password, captchaToken }) => {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password, ...(captchaToken ? { options: { captchaToken } } : {}) });
     if (error) throw error;
     if (data.session) setSession(data.session);
     await loadProfile(data.session?.user?.id);
