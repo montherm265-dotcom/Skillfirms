@@ -2,7 +2,7 @@
 // reading.  POST { moduleId, question, mode?, job?, history? } (signed in)
 //   -> { result: { answer, followups } } | { error }
 //
-// Free answers (Free: 10 a day inside the free $0.10 a month AI cap; Talfirms
+// Free answers (Free: 5 a day inside the free $0.10 a month AI cap; Talfirms
 // Pro: 600 a month; Ultra: 1,500 a month; every plan also has a monthly
 // fair-use money cap, my_ai_allowance cost_cap_usd), then saved questions from
 // a bought pack (skillfirms_tutor_wallets), one per answer. Logged to
@@ -98,7 +98,7 @@ Deno.serve(async (req) => {
     `Learner: ${question}`,
   ].filter(Boolean).join("\n\n");
 
-  // Free tutor questions: Free 10 a day (inside the free $0.10 a month AI
+  // Free tutor questions: Free 5 a day (inside the free $0.10 a month AI
   // cap), Talfirms Pro 600 a month, Ultra 1,500 a month, and never past the
   // plan's monthly fair-use money cap. After that, saved questions from a
   // pack you bought (migration 0032), one per answer.
