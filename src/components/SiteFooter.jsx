@@ -4,6 +4,12 @@ import { SF_MARK_PATH, SF_MARK_VIEWBOX } from "@/components/brand/sfMark";
 import { ArrowUpRight } from "lucide-react";
 import { openCrossApp } from "@/lib/crossApp";
 import { TALFIRMS_URL } from "@/lib/externalLinks";
+import SocialLinks from "@/components/SocialLinks";
+
+const SOCIALS = [
+  ["instagram", "https://www.instagram.com/skillfirms/"],
+  ["tiktok", "https://www.tiktok.com/@skillfirms"],
+];
 
 const COLS = [
   ["Learn", [["All courses", "/courses"], ["Learn a skill", "/learn"], ["Career paths", "/roles"], ["Pricing", "/pro"]]],
@@ -33,6 +39,7 @@ export default function SiteFooter() {
               className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-white/80 transition-colors hover:border-white/30 hover:text-white">
               Find jobs on Talfirms<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
+            <SocialLinks links={SOCIALS} className="mt-6" />
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {COLS.map(([h, links]) => (
